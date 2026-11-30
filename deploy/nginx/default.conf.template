@@ -1,0 +1,74 @@
+# 按客户端地址限制普通 API 和登录接口的请求速率。
+limit_req_zone $binary_remote_addr zone=api:10m rate=15r/s;
+limit_req_zone $binary_remote_addr zone=login:10m rate=10r/m;
+server_tokens off;
+
+# 拒绝未匹配生产域名的明文请求。
+server {
+    listen 80 default_server;
+    server_name _;
+    return 444;
+}
+
+# 生产域名统一跳转到 HTTPS。
+server {
+    listen 80;
+    server_name ${CAR_DOMAIN};
+    return 308 https://${CAR_DOMAIN}$request_uri;
+}
+
+# 拒绝未匹配生产域名的 TLS 握手。
+server {
+    listen 443 ssl default_server;
+    ssl_reject_handshake on;
+}
+
+# 生产 HTTPS 入口。
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${CAR_DOMAIN};
+
+    ssl_certificate /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    resolver 127.0.0.11 valid=10s ipv6=off;
+    set $backend http://app:8080;
+
+    client_max_body_size 1m;
+    proxy_connect_timeout 5s;
+    proxy_read_timeout 35s;
+
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Forwarded-Proto https;
+
+    # 健康探针只允许容器内部访问，不通过公网代理。
+    location /health/ {
+        return 404;
+    }
+
+    location = /api/manage/login {
+        limit_req zone=login burst=5 nodelay;
+        limit_req_status 429;
+        proxy_pass $backend;
+    }
+
+    location = /api/login {
+        limit_req zone=login burst=5 nodelay;
+        limit_req_status 429;
+        proxy_pass $backend;
+    }
+
+    location /api/ {
+        limit_req zone=api burst=30 nodelay;
+        limit_req_status 429;
+        proxy_pass $backend;
+    }
+
+    location / {
+        proxy_pass $backend;
+    }
+}

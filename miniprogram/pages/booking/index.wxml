@@ -1,0 +1,12 @@
+<!-- 预约页：服务摘要、车辆/门店/日期/时段选择，以及次卡或到店自付结算。 -->
+<import src="../../templates/common.wxml"/><view class="screen"><view class="intro"><view class="h1">预约到店</view></view>
+<template wx:if="{{!ready}}" is="loading" data="{{error}}"/><block wx:elif="{{me.role === 'member' && service}}">
+<view class="panel between"><view><view class="h2">{{service.name}}</view><text class="tiny">{{service.category}} · 约 {{service.minutes}} 分钟</text></view><text class="price">¥{{service.price}}</text></view>
+<view class="panel"><view class="between"><text class="label">到店车辆</text><button class="link" bindtap="go" data-page="garage">绑定车辆 ›</button></view>
+<picker wx:if="{{vehicles.length}}" range="{{vehicles}}" value="{{vehicleIndex}}" range-key="plate" bindchange="setVehicle"><view class="field pick">{{vehicle.plate}} · {{vehicle.model}}</view></picker><view wx:else class="notice-line">请先绑定车辆，再返回此页预约。</view>
+<view class="label">到店门店</view><picker range="{{stores}}" range-key="name" bindchange="setStore"><view class="field">{{store.name}}</view></picker>
+<view class="label">预约日期</view><picker mode="date" start="{{today}}" end="{{lastDay}}" value="{{date}}" bindchange="setDate"><view class="field pick">{{date}}</view></picker>
+<view class="label">到店时段</view><view class="tabs"><button wx:for="{{slots}}" wx:key="*this" class="chip {{slot === item ? 'on' : ''}}" data-slot="{{item}}" bindtap="setSlot">{{item}}</button><text wx:if="{{!slots.length}}" class="sub">当日暂无可选时段，请更换日期。</text></view>
+<view class="label">结算方式</view><picker range="{{payment}}" value="{{payIndex}}" range-key="name" bindchange="setPay"><view class="field pick">{{payName}}</view></picker>
+<view class="tiny spacer">{{cardId ? '预约预留 1 次，接单前取消可退回。' : '本次预约无需在线付款，到店后结算。'}}</view>
+<button class="primary cta" disabled="{{busy || !vehicleId || !slot || !storeId}}" bindtap="book">确认预约</button></view></block><view wx:else class="notice">当前身份或服务不可预约</view></view>

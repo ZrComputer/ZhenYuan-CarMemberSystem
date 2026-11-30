@@ -1,0 +1,36 @@
+<!-- 首页集中展示会员摘要、内容轮播、近期预约和可预约服务。 -->
+<import src="../../templates/common.wxml"/>
+<view class="screen">
+  <view class="head"><view class="brand"><image src="/assets/brand.png"/><text>{{brand}}</text></view>
+    <text class="pill">车主会员</text>
+  </view>
+  <template wx:if="{{!ready}}" is="loading" data="{{error}}"/>
+  <block wx:else>
+    <view class="hero">
+      <image class="hero-art" mode="aspectFit" src="/assets/wheel.png"/>
+      <view class="hero-info"><view class="eyebrow">ZHENGYUAN  /  MOTOR CLUB</view>
+      <view class="hero-title">车主会员卡</view>
+      <text class="serial">{{me.name}} · {{me.shortId}}</text></view>
+      <view class="hero-metrics">
+        <view class="metric"><view class="number">{{cardCount}}</view><view class="metric-label">可用次卡次数</view></view>
+        <view class="metric"><view class="number">{{openCount}}</view><view class="metric-label">进行中预约</view></view>
+        <view class="metric"><view class="number">{{vehicleCount}}</view><view class="metric-label">绑定车辆</view></view>
+      </view>
+    </view>
+    <swiper wx:if="{{news.length}}" style="height:210rpx" indicator-dots autoplay><swiper-item wx:for="{{news}}" wx:key="title"><view class="panel"><view class="h3">{{item.title}}</view><image wx:if="{{item.kind==='banner'}}" src="{{item.body_text}}" mode="aspectFill" style="width:100%;height:105rpx"/><view wx:else class="tiny">{{item.body_text}}</view></view></swiper-item></swiper>
+    <view wx:if="{{featured.length}}" class="panel" data-page="club" bindtap="go"><view class="h3">门店精选</view><view wx:for="{{featured}}" wx:key="id" class="between"><text>{{item.name}}</text><text>¥{{item.price}}</text></view></view>
+    <view class="section h2">车主服务</view>
+    <view class="tiles">
+      <button class="tile" data-page="garage" bindtap="go"><image src="/assets/car.png"/><text class="h3">我的车库</text><text class="tiny">绑定与查看车辆</text></button>
+      <button  class="tile" data-page="cards" bindtap="go"><image src="/assets/card.png"/><text class="h3">我的次卡</text><text class="tiny">查看次数与权益</text></button>
+      <button class="tile" data-page="club" bindtap="go"><image src="/assets/tools.png"/><text class="h3">会员服务</text><text class="tiny">微店、卡券与钱包</text></button>
+    </view>
+    <block wx:if="{{next}}"><view class="section between"><text class="h2">近期预约</text><button class="link" data-page="orders" bindtap="go">全部工单 ›</button></view>
+    <view class="panel" data-page="orders" bindtap="go"><view class="between"><text class="h3">{{next.serviceName}}</text><text class="tag {{next.status}}">{{next.label}}</text></view><view class="detail">{{next.date}}　{{next.slot}} · {{next.plate}}</view></view></block>
+    <view class="section between"><text class="h2">预约服务</text><text class="tiny">{{services.length}} 个项目</text></view>
+    <view class="list"><view wx:for="{{services}}" wx:key="id" class="row">
+      <view class="glyph g{{index%3}}"><image src="/assets/{{item.icon}}.png"/></view><view class="grow"><view class="row-title">{{item.name}}</view><view class="row-sub">{{item.category}} · 约 {{item.minutes}} 分钟</view></view>
+      <view class="text-right"><view class="price small-price">¥{{item.price}}</view><button wx:if="{{member}}" class="link" data-id="{{item.id}}" bindtap="book">预约 ›</button></view>
+    </view><template wx:if="{{!services.length}}" is="empty" data="{{message:'门店暂无在售项目'}}"/></view>
+  </block>
+</view>

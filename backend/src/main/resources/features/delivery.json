@@ -1,0 +1,101 @@
+{
+  "id": "delivery",
+  "title": "短信与微信订阅",
+  "optional": false,
+  "views": [
+    {
+      "id": "templates",
+      "title": "可订阅模板",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT id,scene AS name,channel,template_key FROM notify_templates WHERE active=1 ORDER BY scene,id",
+      "columns": [
+        "id",
+        "name",
+        "channel",
+        "template_key"
+      ]
+    },
+    {
+      "id": "queue",
+      "title": "投递记录",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT id,member_id,channel,state,attempts,next_at FROM delivery_jobs ORDER BY next_at DESC,id",
+      "columns": [
+        "id",
+        "member_id",
+        "channel",
+        "state",
+        "attempts",
+        "next_at"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "consent",
+      "title": "允许接收一次指定通知",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "templateId",
+          "title": "通知模板",
+          "source": "delivery.templates",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "campaign",
+      "title": "按模板发送",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "templateId",
+          "title": "通知模板",
+          "source": "delivery.templates",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "recipients",
+          "title": "会员编号（逗号分隔）",
+          "maxLength": 5000,
+          "type": "textarea"
+        },
+        {
+          "key": "text",
+          "title": "通知正文",
+          "maxLength": 600,
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "retry",
+      "title": "重新投递失败任务",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "投递记录",
+          "source": "delivery.queue",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    }
+  ]
+}

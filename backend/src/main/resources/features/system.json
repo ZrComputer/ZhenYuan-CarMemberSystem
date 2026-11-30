@@ -1,0 +1,112 @@
+{
+  "id": "system",
+  "title": "系统与审计",
+  "optional": false,
+  "views": [
+    {
+      "id": "audit",
+      "title": "后台操作日志",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT actor_id,action_name,created_at FROM action_log ORDER BY created_at DESC,id",
+      "columns": [
+        "actor_id",
+        "action_name",
+        "created_at"
+      ]
+    },
+    {
+      "id": "grants",
+      "title": "员工授权",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT a.name,g.module_id,g.enabled FROM module_grants g JOIN accounts a ON a.id=g.account_id ORDER BY a.name,g.module_id",
+      "columns": [
+        "name",
+        "module_id",
+        "enabled"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "账号与安全操作",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT actor_id,action_name,target_id,detail,created_at FROM security_audit ORDER BY created_at DESC,id",
+      "columns": [
+        "actor_id",
+        "action_name",
+        "target_id",
+        "detail",
+        "created_at"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "switch",
+      "title": "启停扩展模块",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "moduleId",
+          "title": "模块",
+          "options": [
+            {
+              "value": "marketing",
+              "label": "会员营销"
+            },
+            {
+              "value": "content",
+              "label": "首页内容"
+            },
+            {
+              "value": "commission",
+              "label": "分销提成"
+            }
+          ]
+        },
+        {
+          "key": "enabled",
+          "title": "开启 1 / 关闭 0",
+          "type": "number",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "grant",
+      "title": "调整员工模块权限",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "accountId",
+          "title": "员工工作账号",
+          "source": "members.team",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "moduleId",
+          "title": "模块英文编号",
+          "maxLength": 40
+        },
+        {
+          "key": "enabled",
+          "title": "允许 1 / 禁止 0",
+          "type": "number",
+          "min": 0,
+          "max": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "commission",
+  "title": "分销提成",
+  "optional": true,
+  "views": [
+    {
+      "id": "rules",
+      "title": "提成设置",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM commission_rules ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "percent_value",
+        "active"
+      ]
+    },
+    {
+      "id": "earn",
+      "title": "提成明细",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT e.sale_id,e.commission_id,a.name,e.fee,s.state FROM earnings e JOIN accounts a ON a.id=e.commission_id JOIN sales s ON s.id=e.sale_id ORDER BY s.created_at DESC,e.sale_id",
+      "columns": [
+        "sale_id",
+        "name",
+        "fee",
+        "state"
+      ]
+    },
+    {
+      "id": "mine",
+      "title": "我的推荐提成",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT e.sale_id,e.fee,s.state FROM earnings e JOIN sales s ON s.id=e.sale_id WHERE e.commission_id=:actor ORDER BY s.created_at DESC,e.sale_id",
+      "columns": [
+        "sale_id",
+        "fee",
+        "state"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "rule",
+      "title": "维护推荐提成",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "name",
+          "title": "规则名称",
+          "maxLength": 80
+        },
+        {
+          "key": "percent_value",
+          "title": "实付金额百分比",
+          "type": "number",
+          "min": 0,
+          "max": 30
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "commission_rules"
+    }
+  ]
+}

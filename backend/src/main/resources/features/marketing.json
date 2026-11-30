@@ -1,0 +1,172 @@
+{
+  "id": "marketing",
+  "title": "会员营销",
+  "optional": true,
+  "views": [
+    {
+      "id": "offers",
+      "title": "活动设置",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM campaigns ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "kind",
+        "reward_points",
+        "active"
+      ]
+    },
+    {
+      "id": "history",
+      "title": "活动记录",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM campaign_log ORDER BY created_at DESC,id",
+      "columns": [
+        "id",
+        "member_id",
+        "campaign_id",
+        "event_key",
+        "created_at"
+      ]
+    },
+    {
+      "id": "live",
+      "title": "可参加的活动",
+      "roles": [
+        "member",
+        "admin"
+      ],
+      "sql": "SELECT id,name,kind,reward_points FROM campaigns WHERE active=1 ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "kind",
+        "reward_points"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "offer",
+      "title": "维护活动",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "name",
+          "title": "活动名",
+          "maxLength": 80
+        },
+        {
+          "key": "kind",
+          "title": "活动类型",
+          "options": [
+            {
+              "value": "signin",
+              "label": "每日签到"
+            },
+            {
+              "value": "welcome",
+              "label": "入会礼"
+            },
+            {
+              "value": "referral",
+              "label": "邀请新会员"
+            },
+            {
+              "value": "wake",
+              "label": "沉睡会员召回"
+            }
+          ]
+        },
+        {
+          "key": "reward_points",
+          "title": "奖励积分",
+          "type": "number",
+          "min": 0,
+          "max": 99999
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "campaigns"
+    },
+    {
+      "id": "join",
+      "title": "领取入会礼／签到",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "campaignId",
+          "title": "活动",
+          "source": "marketing.live",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "refer",
+      "title": "登记邀请人",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "campaignId",
+          "title": "活动",
+          "source": "marketing.live",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "referrer",
+          "title": "邀请人会员编号",
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "wake",
+      "title": "发送召回活动",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "campaignId",
+          "title": "活动",
+          "source": "marketing.offers",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "days",
+          "title": "最近多少天没有订单",
+          "type": "number",
+          "min": 1,
+          "max": 3650
+        }
+      ]
+    }
+  ]
+}

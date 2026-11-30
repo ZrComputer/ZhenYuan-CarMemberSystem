@@ -1,0 +1,125 @@
+{
+  "id": "members",
+  "title": "会员与员工",
+  "optional": false,
+  "views": [
+    {
+      "id": "people",
+      "title": "会员名册",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT a.id,a.name,d.mobile,COALESCE(d.enabled,1) AS enabled,g.name AS grade FROM accounts a LEFT JOIN member_details d ON d.member_id=a.id LEFT JOIN grades g ON g.id=d.grade_id WHERE a.roleName='member' ORDER BY a.name,a.id",
+      "columns": [
+        "id",
+        "name",
+        "mobile",
+        "enabled",
+        "grade"
+      ]
+    },
+    {
+      "id": "team",
+      "title": "工作账号",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT a.id,a.name,w.login_name,a.roleName,w.enabled,w.version,w.must_change_password FROM web_login w JOIN accounts a ON a.id=w.account_id ORDER BY a.name,a.id",
+      "columns": [
+        "id",
+        "name",
+        "login_name",
+        "roleName",
+        "enabled",
+        "must_change_password",
+        "version"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "import",
+      "title": "新增或批量导入会员",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "rows",
+          "title": "姓名,手机号（每行一位）",
+          "maxLength": 12000,
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "title": "登记手机号或启停会员",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "memberId",
+          "title": "会员",
+          "source": "members.people",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "mobile",
+          "title": "手机号",
+          "maxLength": 11
+        },
+        {
+          "key": "enabled",
+          "title": "启用 1 / 禁用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "employee",
+      "title": "创建工作账号",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "login",
+          "title": "登录名",
+          "maxLength": 50
+        },
+        {
+          "key": "name",
+          "title": "员工姓名",
+          "maxLength": 24
+        },
+        {
+          "key": "password",
+          "title": "初始密码（至少 12 位）",
+          "maxLength": 128,
+          "type": "password"
+        },
+        {
+          "key": "role",
+          "title": "岗位",
+          "options": [
+            {
+              "value": "staff",
+              "label": "员工／收银"
+            },
+            {
+              "value": "admin",
+              "label": "管理员"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "stores",
+  "title": "门店",
+  "optional": false,
+  "views": [
+    {
+      "id": "available",
+      "title": "营业门店",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT id,name,address FROM stores WHERE active=1 ORDER BY name,id",
+      "columns": [
+        "id",
+        "name",
+        "address"
+      ]
+    },
+    {
+      "id": "all",
+      "title": "全部门店",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM stores ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "address",
+        "active"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "save",
+      "title": "维护门店",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "name",
+          "title": "名称",
+          "maxLength": 80
+        },
+        {
+          "key": "address",
+          "title": "地址",
+          "maxLength": 200
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "stores"
+    }
+  ]
+}

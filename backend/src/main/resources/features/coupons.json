@@ -1,0 +1,383 @@
+{
+  "id": "coupons",
+  "title": "卡券与核销",
+  "optional": false,
+  "views": [
+    {
+      "id": "groups",
+      "title": "券组",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT * FROM coupon_groups WHERE active=1 ORDER BY name,id",
+      "columns": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "id": "catalog",
+      "title": "可用券种",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT * FROM coupon_types WHERE active=1 ORDER BY name,id",
+      "columns": [
+        "id",
+        "name",
+        "kind",
+        "amount",
+        "cost_points",
+        "price_fen",
+        "valid_days",
+        "stock"
+      ]
+    },
+    {
+      "id": "types",
+      "title": "券种设置",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM coupon_types ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "group_id",
+        "amount",
+        "kind",
+        "stock",
+        "active"
+      ]
+    },
+    {
+      "id": "mine",
+      "title": "我的卡券",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT v.id,t.name,v.kind,v.remaining,v.expires_at,v.state FROM vouchers v JOIN coupon_types t ON t.id=v.type_id WHERE v.member_id=:actor ORDER BY v.expires_at DESC,v.id",
+      "columns": [
+        "id",
+        "name",
+        "kind",
+        "remaining",
+        "expires_at",
+        "state"
+      ]
+    },
+    {
+      "id": "batches",
+      "title": "发放批次",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT b.id,b.created_at,COUNT(v.id) AS quantity FROM issue_batches b JOIN vouchers v ON v.batch_id=b.id GROUP BY b.id,b.created_at ORDER BY b.created_at DESC,b.id",
+      "columns": [
+        "id",
+        "quantity",
+        "created_at"
+      ]
+    },
+    {
+      "id": "records",
+      "title": "发放、转赠与核销明细",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT * FROM voucher_log ORDER BY created_at DESC,id",
+      "columns": [
+        "id",
+        "voucher_id",
+        "actor_id",
+        "recipient_id",
+        "event_name",
+        "amount",
+        "created_at"
+      ]
+    },
+    {
+      "id": "physical",
+      "title": "实体卡批次",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT b.id,t.name,b.quantity,a.name AS creator,b.created_at FROM physical_batches b JOIN coupon_types t ON t.id=b.type_id JOIN accounts a ON a.id=b.actor_id ORDER BY b.created_at DESC,b.id",
+      "columns": [
+        "id",
+        "name",
+        "quantity",
+        "creator",
+        "created_at"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "group",
+      "title": "维护卡券分组",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "name",
+          "title": "分组名称",
+          "maxLength": 80
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "coupon_groups"
+    },
+    {
+      "id": "template",
+      "title": "维护券种",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "group_id",
+          "title": "券组",
+          "source": "coupons.groups",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "name",
+          "title": "券名",
+          "maxLength": 80
+        },
+        {
+          "key": "kind",
+          "title": "种类",
+          "options": [
+            {
+              "value": "discount",
+              "label": "优惠券（分）"
+            },
+            {
+              "value": "punch",
+              "label": "计次券（次）"
+            },
+            {
+              "value": "stored",
+              "label": "储值券（分）"
+            }
+          ]
+        },
+        {
+          "key": "amount",
+          "title": "面额／次数",
+          "type": "number",
+          "min": 1,
+          "max": 9999999
+        },
+        {
+          "key": "cost_points",
+          "title": "积分兑换价",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "price_fen",
+          "title": "余额购买价（分）",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "valid_days",
+          "title": "有效天数",
+          "type": "number",
+          "min": 1,
+          "max": 3650
+        },
+        {
+          "key": "stock",
+          "title": "可发数量",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "coupon_types"
+    },
+    {
+      "id": "issue",
+      "title": "单发／批量发券",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "typeId",
+          "title": "券种",
+          "source": "coupons.catalog",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "recipients",
+          "title": "会员编号（多个用逗号分开）",
+          "maxLength": 5000,
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "void",
+      "title": "撤销整批人工发券",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "batch",
+          "title": "发放批次",
+          "source": "coupons.batches",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "claim",
+      "title": "免费领券",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "typeId",
+          "title": "券种",
+          "source": "coupons.catalog",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "buy",
+      "title": "用余额购买",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "typeId",
+          "title": "券种",
+          "source": "coupons.catalog",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "exchange",
+      "title": "用积分兑换",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "typeId",
+          "title": "券种",
+          "source": "coupons.catalog",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "转赠卡券",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "voucherId",
+          "title": "卡券",
+          "source": "coupons.mine",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "mobile",
+          "title": "对方在门店登记的手机号",
+          "maxLength": 11
+        }
+      ]
+    },
+    {
+      "id": "redeem",
+      "title": "核销出示码",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "code",
+          "title": "扫描或输入会员出示的卡券码",
+          "maxLength": 64
+        },
+        {
+          "key": "amount",
+          "title": "核销分值或次数",
+          "type": "number",
+          "min": 1,
+          "max": 9999999
+        }
+      ]
+    },
+    {
+      "id": "activate",
+      "title": "兑换实体卡",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "code",
+          "title": "实体卡兑换码",
+          "maxLength": 64
+        }
+      ]
+    }
+  ]
+}

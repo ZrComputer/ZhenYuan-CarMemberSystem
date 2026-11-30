@@ -1,0 +1,547 @@
+{
+  "id": "workshop",
+  "title": "车间与次卡",
+  "optional": false,
+  "views": [
+    {
+      "id": "cars",
+      "title": "车辆档案",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT v.id,v.plate AS name,v.model,a.name AS owner,d.mobile,p.brand,p.mileage FROM vehicles v JOIN accounts a ON a.id=v.memberId LEFT JOIN vehicle_profile p ON p.vehicle_id=v.id LEFT JOIN member_details d ON d.member_id=v.memberId ORDER BY v.plate",
+      "columns": [
+        "id",
+        "name",
+        "model",
+        "owner",
+        "mobile",
+        "brand",
+        "mileage"
+      ]
+    },
+    {
+      "id": "myCars",
+      "title": "我的车辆",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT v.id,v.plate AS name,v.model,p.brand,p.mileage FROM vehicles v LEFT JOIN vehicle_profile p ON p.vehicle_id=v.id WHERE v.memberId=:actor ORDER BY v.plate",
+      "columns": [
+        "id",
+        "name",
+        "model",
+        "brand",
+        "mileage"
+      ]
+    },
+    {
+      "id": "services",
+      "title": "服务定价",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT * FROM services ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "category",
+        "minutes",
+        "priceFen",
+        "active"
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "服务工单",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT w.id,w.serviceName AS name,w.plate,w.visitDate,w.slot,w.status,w.priceFen,s.name AS store FROM workorders w LEFT JOIN visit_store v ON v.order_id=w.id LEFT JOIN stores s ON s.id=v.store_id ORDER BY w.createdAt DESC,w.id",
+      "columns": [
+        "id",
+        "name",
+        "plate",
+        "visitDate",
+        "slot",
+        "status",
+        "priceFen",
+        "store"
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "已发次卡",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT c.id,c.serviceName AS name,a.name AS owner,c.total,c.used FROM cards c JOIN accounts a ON a.id=c.memberId ORDER BY c.id",
+      "columns": [
+        "id",
+        "name",
+        "owner",
+        "total",
+        "used"
+      ]
+    },
+    {
+      "id": "details",
+      "title": "附加服务明细",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT w.id,w.plate,l.name,l.price_fen,s.sale_id FROM service_lines l JOIN workorders w ON w.id=l.work_id LEFT JOIN service_sale s ON s.work_id=w.id ORDER BY w.createdAt DESC,l.id",
+      "columns": [
+        "id",
+        "plate",
+        "name",
+        "price_fen",
+        "sale_id"
+      ]
+    },
+    {
+      "id": "myDetails",
+      "title": "我的附加服务",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT w.id,w.plate,l.name,l.price_fen FROM service_lines l JOIN workorders w ON w.id=l.work_id WHERE w.memberId=:actor ORDER BY w.createdAt DESC,l.id",
+      "columns": [
+        "id",
+        "plate",
+        "name",
+        "price_fen"
+      ]
+    },
+    {
+      "id": "linked",
+      "title": "服务关联商品订单",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT work_id AS id,sale_id FROM service_sale ORDER BY work_id",
+      "columns": [
+        "id",
+        "sale_id"
+      ]
+    },
+    {
+      "id": "categories",
+      "title": "服务分类",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT * FROM service_categories ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "active"
+      ]
+    },
+    {
+      "id": "goodsLinks",
+      "title": "服务关联商品",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT l.id,s.name,g.name AS goods_name FROM service_goods l JOIN services s ON l.service_id=s.id JOIN goods g ON l.goods_id=g.id ORDER BY l.id",
+      "columns": [
+        "id",
+        "name",
+        "goods_name"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "service",
+      "title": "新建或修改服务",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "serviceId",
+          "title": "服务编号（新建留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "name",
+          "title": "服务名称",
+          "maxLength": 24
+        },
+        {
+          "key": "category",
+          "title": "分类名称（见服务分类）",
+          "maxLength": 12
+        },
+        {
+          "key": "minutes",
+          "title": "时长（分钟）",
+          "type": "number",
+          "min": 1,
+          "max": 600
+        },
+        {
+          "key": "priceFen",
+          "title": "价格（分）",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "active",
+          "title": "在售",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "core": "service"
+    },
+    {
+      "id": "issue",
+      "title": "发服务次卡",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "memberId",
+          "title": "会员",
+          "source": "members.people",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "serviceId",
+          "title": "项目",
+          "source": "workshop.services",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "total",
+          "title": "次数",
+          "type": "number",
+          "min": 1,
+          "max": 100
+        }
+      ],
+      "core": "issue"
+    },
+    {
+      "id": "accept",
+      "title": "接单",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "orderId",
+          "title": "工单",
+          "source": "workshop.orders",
+          "optional": false,
+          "maxLength": 40
+        }
+      ],
+      "core": "accept"
+    },
+    {
+      "id": "finish",
+      "title": "确认完工／核销",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "orderId",
+          "title": "工单",
+          "source": "workshop.orders",
+          "optional": false,
+          "maxLength": 40
+        }
+      ],
+      "core": "finish"
+    },
+    {
+      "id": "mileage",
+      "title": "登记车辆里程",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "vehicleId",
+          "title": "车辆编号",
+          "maxLength": 40
+        },
+        {
+          "key": "brand",
+          "title": "品牌",
+          "maxLength": 60
+        },
+        {
+          "key": "mileage",
+          "title": "公里数",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        }
+      ]
+    },
+    {
+      "id": "intake",
+      "title": "代客接车开单",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "memberId",
+          "title": "会员",
+          "source": "members.people",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "vehicleId",
+          "title": "车辆",
+          "source": "workshop.cars",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "storeId",
+          "title": "门店",
+          "source": "stores.available",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "serviceId",
+          "title": "主项目",
+          "source": "workshop.services",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "date",
+          "title": "预约日期",
+          "type": "date"
+        },
+        {
+          "key": "slot",
+          "title": "时段",
+          "options": [
+            {
+              "value": "09:00",
+              "label": "09:00"
+            },
+            {
+              "value": "10:00",
+              "label": "10:00"
+            },
+            {
+              "value": "11:00",
+              "label": "11:00"
+            },
+            {
+              "value": "13:00",
+              "label": "13:00"
+            },
+            {
+              "value": "14:00",
+              "label": "14:00"
+            },
+            {
+              "value": "15:00",
+              "label": "15:00"
+            },
+            {
+              "value": "16:00",
+              "label": "16:00"
+            },
+            {
+              "value": "17:00",
+              "label": "17:00"
+            }
+          ]
+        },
+        {
+          "key": "cardId",
+          "title": "本人对应服务次卡（选填）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "saleId",
+          "title": "关联商品订单（选填）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "additional",
+          "title": "附加服务编号（逗号分隔）",
+          "maxLength": 1500,
+          "optional": true
+        },
+        {
+          "key": "makeSale",
+          "title": "用项目关联的商品生成待结算单",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    },
+    {
+      "id": "setVehicle",
+      "title": "更新车辆车型／状态",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "vehicleId",
+          "title": "车辆",
+          "source": "workshop.cars",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "model",
+          "title": "车型",
+          "maxLength": 32
+        },
+        {
+          "key": "brand",
+          "title": "品牌",
+          "maxLength": 60
+        },
+        {
+          "key": "mileage",
+          "title": "公里数",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "newVehicle",
+      "title": "为会员绑定车辆",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "memberId",
+          "title": "会员",
+          "source": "members.people",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "plate",
+          "title": "车牌号",
+          "maxLength": 8
+        },
+        {
+          "key": "model",
+          "title": "车型",
+          "maxLength": 32
+        }
+      ]
+    },
+    {
+      "id": "deleteVehicle",
+      "title": "删除无工单车辆",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "vehicleId",
+          "title": "车辆",
+          "source": "workshop.cars",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "category",
+      "title": "维护服务分类",
+      "roles": [
+        "admin"
+      ],
+      "entity": "service_categories",
+      "fields": [
+        {
+          "key": "id",
+          "title": "编号（新建留空）",
+          "optional": true,
+          "maxLength": 40
+        },
+        {
+          "key": "name",
+          "title": "分类名称",
+          "maxLength": 12
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ]
+    },
+    {
+      "id": "linkGoods",
+      "title": "设置服务对应的结算商品",
+      "entity": "service_goods",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑编号（新建留空）",
+          "optional": true
+        },
+        {
+          "key": "service_id",
+          "title": "服务",
+          "source": "workshop.services"
+        },
+        {
+          "key": "goods_id",
+          "title": "商品",
+          "source": "sales.products"
+        }
+      ]
+    }
+  ]
+}

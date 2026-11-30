@@ -1,0 +1,93 @@
+{
+  "id": "content",
+  "title": "首页内容",
+  "optional": true,
+  "views": [
+    {
+      "id": "published",
+      "title": "门店动态",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT id,kind,title AS name,body_text FROM content_items WHERE active=1 ORDER BY id",
+      "columns": [
+        "id",
+        "kind",
+        "name",
+        "body_text"
+      ]
+    },
+    {
+      "id": "all",
+      "title": "内容管理",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM content_items ORDER BY id",
+      "columns": [
+        "id",
+        "title",
+        "kind",
+        "body_text",
+        "active"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "save",
+      "title": "发布或编辑内容",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "kind",
+          "title": "类型",
+          "options": [
+            {
+              "value": "banner",
+              "label": "首页焦点"
+            },
+            {
+              "value": "article",
+              "label": "文章"
+            },
+            {
+              "value": "nav",
+              "label": "服务导航"
+            }
+          ]
+        },
+        {
+          "key": "title",
+          "title": "标题",
+          "maxLength": 100
+        },
+        {
+          "key": "body_text",
+          "title": "正文或图片 HTTPS 地址",
+          "maxLength": 1800,
+          "type": "textarea"
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "content_items"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<!-- 车库页：仅会员可查看和绑定车辆，服务端负责车牌及归属校验。 -->
+<import src="../../templates/common.wxml"/><view class="screen"><view class="intro"><view class="h1">我的车库</view></view>
+<template wx:if="{{!ready}}" is="loading" data="{{error}}"/><block wx:elif="{{me.role === 'member'}}">
+<view class="panel" wx:for="{{vehicles}}" wx:key="id"><view class="line"><view class="glyph"><image src="/assets/car.png"/></view><view><view class="h2 mono">{{item.plate}}</view><view class="sub">{{item.model}}</view></view></view></view>
+<template wx:if="{{!vehicles.length}}" is="empty" data="{{message:'先绑定一辆车，即可预约服务'}}"/>
+<view class="section h2">绑定车辆</view><view class="panel"><view class="label">大陆车牌号</view><input class="field" maxlength="8" placeholder="如 浙A8M268" value="{{plate}}" data-field="plate" bindinput="input"/>
+<view class="label">品牌与车型</view><input class="field" maxlength="32" placeholder="如 大众 高尔夫" value="{{model}}" data-field="model" bindinput="input"/>
+<button class="primary cta" bindtap="save" disabled="{{busy}}">绑定车辆</button></view></block><view wx:else class="notice">此页面仅对会员开放</view></view>

@@ -1,0 +1,28 @@
+# Build output and runtime data
+backend/target/
+backend/data/
+
+# Local documentation and test records
+docs/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+deploy/secrets/*
+!deploy/secrets/.gitkeep
+deploy/certs/*
+!deploy/certs/.gitkeep
+*.pem
+*.key
+
+# WeChat developer-tool local configuration
+project.private.config.json
+miniprogram/config.local.js
+miniprogram-release/
+
+# Backups, logs, and temporary files
+backups/
+database/*before-migration*.sql*
+*.log
+~$*.docx

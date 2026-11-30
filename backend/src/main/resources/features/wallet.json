@@ -1,0 +1,302 @@
+{
+  "id": "wallet",
+  "title": "余额、积分与等级",
+  "optional": false,
+  "views": [
+    {
+      "id": "ledger",
+      "title": "资产流水",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT l.id,a.name,l.asset,l.delta,l.reason,l.ref_id,l.created_at FROM ledger l JOIN accounts a ON a.id=l.member_id ORDER BY l.created_at DESC,l.id",
+      "columns": [
+        "id",
+        "name",
+        "asset",
+        "delta",
+        "reason",
+        "ref_id",
+        "created_at"
+      ]
+    },
+    {
+      "id": "mine",
+      "title": "我的流水",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT id,asset,delta,reason,created_at FROM ledger WHERE member_id=:actor ORDER BY created_at DESC,id",
+      "columns": [
+        "id",
+        "asset",
+        "delta",
+        "reason",
+        "created_at"
+      ]
+    },
+    {
+      "id": "balance",
+      "title": "我的资产",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT a.id,a.name,COALESCE(SUM(CASE WHEN l.asset='balance' THEN l.delta ELSE 0 END),0) AS balance_fen, COALESCE(SUM(CASE WHEN l.asset='points' THEN l.delta ELSE 0 END),0) AS points FROM accounts a LEFT JOIN ledger l ON l.member_id=a.id WHERE a.id=:actor GROUP BY a.id,a.name",
+      "columns": [
+        "name",
+        "balance_fen",
+        "points"
+      ]
+    },
+    {
+      "id": "grades",
+      "title": "可购等级",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT * FROM grades WHERE active=1 ORDER BY price_fen,id",
+      "columns": [
+        "id",
+        "name",
+        "price_fen",
+        "discount_percent",
+        "points_factor"
+      ]
+    },
+    {
+      "id": "allGrades",
+      "title": "等级配置",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM grades ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "price_fen",
+        "discount_percent",
+        "points_factor",
+        "active"
+      ]
+    },
+    {
+      "id": "recharges",
+      "title": "微信充值单",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT id,member_id,amount_fen,state,transaction_id,created_at FROM wx_recharges ORDER BY created_at DESC,id",
+      "columns": [
+        "id",
+        "member_id",
+        "amount_fen",
+        "state",
+        "transaction_id",
+        "created_at"
+      ]
+    },
+    {
+      "id": "myRecharges",
+      "title": "我的微信充值单",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT id,amount_fen,state,created_at FROM wx_recharges WHERE member_id=:actor ORDER BY created_at DESC,id",
+      "columns": [
+        "id",
+        "amount_fen",
+        "state",
+        "created_at"
+      ]
+    },
+    {
+      "id": "plans",
+      "title": "充值档位",
+      "roles": [
+        "admin",
+        "member"
+      ],
+      "sql": "SELECT * FROM recharge_plans WHERE active=1 ORDER BY amount_fen,id",
+      "columns": [
+        "id",
+        "name",
+        "amount_fen",
+        "bonus_fen"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "grade",
+      "title": "维护会员等级",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "name",
+          "title": "等级名称",
+          "maxLength": 80
+        },
+        {
+          "key": "discount_percent",
+          "title": "实付百分比",
+          "type": "number",
+          "min": 1,
+          "max": 100
+        },
+        {
+          "key": "points_factor",
+          "title": "每消费整元所得积分",
+          "type": "number",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "key": "price_fen",
+          "title": "售价（分）",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "grades"
+    },
+    {
+      "id": "adjust",
+      "title": "充值或调整积分／余额",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "memberId",
+          "title": "会员",
+          "source": "members.people",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "asset",
+          "title": "资产",
+          "options": [
+            {
+              "value": "balance",
+              "label": "余额（分）"
+            },
+            {
+              "value": "points",
+              "label": "积分"
+            }
+          ]
+        },
+        {
+          "key": "delta",
+          "title": "变动数量（扣减填负数）",
+          "type": "number",
+          "min": -9999999,
+          "max": 9999999
+        },
+        {
+          "key": "reason",
+          "title": "收款凭据或原因",
+          "maxLength": 120
+        }
+      ]
+    },
+    {
+      "id": "upgrade",
+      "title": "使用余额购买等级",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "gradeId",
+          "title": "等级",
+          "source": "wallet.grades",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "转赠积分",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "target",
+          "title": "对方会员编号",
+          "maxLength": 40
+        },
+        {
+          "key": "amount",
+          "title": "积分",
+          "type": "number",
+          "min": 1,
+          "max": 9999999
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "设置充值档位",
+      "entity": "recharge_plans",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑编号（新建留空）",
+          "optional": true
+        },
+        {
+          "key": "name",
+          "title": "方案名称"
+        },
+        {
+          "key": "amount_fen",
+          "title": "充值本金（分）",
+          "type": "number",
+          "min": 1,
+          "max": 9999999
+        },
+        {
+          "key": "bonus_fen",
+          "title": "赠额（分）",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ]
+    }
+  ]
+}

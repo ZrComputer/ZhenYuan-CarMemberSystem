@@ -1,0 +1,227 @@
+{
+  "id": "contact",
+  "title": "消息与保养",
+  "optional": false,
+  "views": [
+    {
+      "id": "inbox",
+      "title": "我的消息",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT * FROM messages WHERE member_id=:actor ORDER BY created_at DESC,id",
+      "columns": [
+        "id",
+        "title",
+        "body_text",
+        "is_read",
+        "created_at"
+      ]
+    },
+    {
+      "id": "addresses",
+      "title": "我的收货地址",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT id,recipient AS name,mobile,address FROM addresses WHERE member_id=:actor ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "mobile",
+        "address"
+      ]
+    },
+    {
+      "id": "reminders",
+      "title": "保养提醒",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT r.id,v.plate AS name,r.due_date,r.note,r.delivered FROM maintenance r JOIN vehicles v ON v.id=r.vehicle_id ORDER BY r.due_date,r.id",
+      "columns": [
+        "id",
+        "name",
+        "due_date",
+        "note",
+        "delivered"
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "渠道模板",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM notify_templates ORDER BY id",
+      "columns": [
+        "id",
+        "scene",
+        "channel",
+        "template_key",
+        "active"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "address",
+      "title": "添加收货地址",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "recipient",
+          "title": "收件人",
+          "maxLength": 40
+        },
+        {
+          "key": "mobile",
+          "title": "手机号",
+          "maxLength": 11
+        },
+        {
+          "key": "address",
+          "title": "详细地址",
+          "maxLength": 200
+        }
+      ]
+    },
+    {
+      "id": "removeAddress",
+      "title": "删除地址",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "地址",
+          "source": "contact.addresses",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "title": "标记已读",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "站内信",
+          "source": "contact.inbox",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "title": "发送站内消息",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "memberId",
+          "title": "会员",
+          "source": "members.people",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "title",
+          "title": "标题",
+          "maxLength": 100
+        },
+        {
+          "key": "body",
+          "title": "正文",
+          "maxLength": 1000,
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "remind",
+      "title": "安排保养提醒",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "vehicleId",
+          "title": "车辆",
+          "source": "workshop.cars",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "date",
+          "title": "提醒日期",
+          "type": "date"
+        },
+        {
+          "key": "note",
+          "title": "提醒内容",
+          "maxLength": 160
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "title": "配置外部消息模板",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "channel",
+          "title": "渠道",
+          "options": [
+            {
+              "value": "sms",
+              "label": "短信"
+            },
+            {
+              "value": "wechat",
+              "label": "微信订阅消息"
+            }
+          ]
+        },
+        {
+          "key": "scene",
+          "title": "业务场景",
+          "maxLength": 40
+        },
+        {
+          "key": "template_key",
+          "title": "供应商模板编号",
+          "maxLength": 100
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "notify_templates"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "reports",
+  "title": "经营报表",
+  "optional": false,
+  "views": [
+    {
+      "id": "service",
+      "title": "完工与项目销量",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT serviceName AS name,COUNT(*) AS quantity,SUM(CASE WHEN cardId IS NULL THEN priceFen ELSE 0 END) AS quoted_fen,SUM(CASE WHEN cardId IS NOT NULL THEN 1 ELSE 0 END) AS card_uses FROM workorders WHERE status='done' GROUP BY serviceName ORDER BY quantity DESC,name",
+      "columns": [
+        "name",
+        "quantity",
+        "quoted_fen",
+        "card_uses"
+      ]
+    },
+    {
+      "id": "retail",
+      "title": "门店商品实收",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT s.name,COUNT(o.id) AS quantity,COALESCE(SUM(o.paid_fen),0) AS paid_fen FROM stores s LEFT JOIN sales o ON o.store_id=s.id AND o.state IN ('paid','refund_pending','refunding') GROUP BY s.id,s.name ORDER BY paid_fen DESC,s.id",
+      "columns": [
+        "name",
+        "quantity",
+        "paid_fen"
+      ]
+    },
+    {
+      "id": "vehicles",
+      "title": "车辆服务统计",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT plate AS name,COUNT(*) AS quantity FROM workorders WHERE status='done' GROUP BY plate ORDER BY quantity DESC,plate",
+      "columns": [
+        "name",
+        "quantity"
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "营业概况",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT (SELECT COUNT(*) FROM accounts WHERE roleName='member') AS members,(SELECT COUNT(*) FROM workorders WHERE status='pending') AS pending_orders,(SELECT COUNT(*) FROM workorders WHERE status='working') AS working_orders,(SELECT COALESCE(SUM(paid_fen),0) FROM sales WHERE state IN ('paid','refund_pending','refunding')) AS paid_fen",
+      "columns": [
+        "members",
+        "pending_orders",
+        "working_orders",
+        "paid_fen"
+      ]
+    }
+  ],
+  "actions": []
+}

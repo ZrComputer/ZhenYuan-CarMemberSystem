@@ -1,0 +1,6 @@
+<!-- 通用加载模板：请求失败时复用当前页面的 reload 方法。 -->
+<template name="loading">
+  <view class="panel notice"><text class="sub">{{error || '正在获取门店数据…'}}</text><button wx:if="{{error}}" class="outline small" bindtap="reload">重新加载</button></view>
+</template>
+<!-- 通用空状态模板：由调用页面传入具体提示语。 -->
+<template name="empty"><view class="empty"><view class="empty-mark"></view><text>{{message}}</text></view></template>

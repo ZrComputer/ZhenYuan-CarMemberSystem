@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/orders/index",
+    "pages/profile/index",
+    "pages/booking/index",
+    "pages/garage/index",
+    "pages/cards/index",
+    "pages/club/index",
+    "pages/recharge/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "振远汽修",
+    "navigationBarBackgroundColor": "#f8f7f3",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f7f3",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#74766f",
+    "selectedColor": "#bd4d27",
+    "backgroundColor": "#fffefa",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-on.png"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "工单",
+        "iconPath": "assets/orders.png",
+        "selectedIconPath": "assets/orders-on.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "assets/profile.png",
+        "selectedIconPath": "assets/profile-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

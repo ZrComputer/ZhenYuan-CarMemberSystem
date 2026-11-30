@@ -1,0 +1,13 @@
+<!-- 账户页：会员身份摘要、旧会员绑定、称呼维护和常用页面入口。 -->
+<import src="../../templates/common.wxml"/><view class="screen">
+<view class="intro"><view class="h1">我的账户</view></view>
+<template wx:if="{{!ready}}" is="loading" data="{{error}}"/>
+<block wx:else><view class="panel">
+  <view class="line"><view class="avatar">{{initial}}</view><view class="grow"><view class="h2">{{me.name}}</view><text class="tiny">{{roleName}} · {{me.shortId}}</text></view><button class="link" bindtap="edit">修改称呼</button></view>
+  <block wx:if="{{editing}}"><view class="label">称呼</view><input class="field" maxlength="24" value="{{name}}" bindinput="nameInput"/><view class="actions"><button class="outline small" bindtap="closeEdit">取消</button><button class="primary small" disabled="{{busy}}" bindtap="saveName">保存</button></view></block>
+</view><view class="list">
+  <view wx:if="{{!demoMode}}" class="row" bindtap="bindOld"><text class="grow">绑定门店已有会员</text><text class="arrow">›</text></view><view class="row" bindtap="copyId"><text class="grow">复制我的账号编号</text><text class="arrow">›</text></view>
+  <view class="row" bindtap="go" data-page="orders"><text class="grow">服务工单</text><text class="arrow">›</text></view>
+  <block wx:if="{{me.role === 'member'}}"><view class="row" bindtap="go" data-page="garage"><text class="grow">我的车库</text><text class="arrow">›</text></view><view class="row" bindtap="go" data-page="cards"><text class="grow">我的次卡</text><text class="arrow">›</text></view></block>
+  <view class="row" bindtap="go" data-page="club"><text class="grow">会员商城、卡券与钱包</text><text class="arrow">›</text></view>
+<view wx:if="{{!demoMode}}" class="row" bindtap="logout"><text class="grow">退出本次登录</text></view></view><view class="tiny spacer">已连接门店服务</view></block></view>

@@ -1,0 +1,16 @@
+<!-- 工单页：按状态筛选；会员仅能取消仍处于 pending 的本人预约。 -->
+<import src="../../templates/common.wxml"/><view class="screen">
+  <view class="intro"><view class="h1">服务工单</view></view>
+  <template wx:if="{{!ready}}" is="loading" data="{{error}}"/>
+  <block wx:else><view class="tabs"><button wx:for="{{filters}}" wx:key="key" class="chip {{filter === item.key ? 'on' : ''}}" data-key="{{item.key}}" bindtap="filterBy">{{item.name}}</button></view>
+    <view class="panel" wx:for="{{rows}}" wx:key="id">
+      <view class="between order-top"><text class="serial-dark"># {{item.shortId}}</text><text class="tag {{item.status}}">{{item.label}}</text></view>
+      <view class="between"><text class="h2">{{item.serviceName}}</text><text class="price small-price">{{item.cardId ? '次卡 × 1' : '¥' + item.price}}</text></view>
+      <view class="detail">{{item.date}}　{{item.slot}}</view><view class="detail">{{item.plate}} · {{item.memberName}}</view>
+      <view wx:if="{{item.staffName}}" class="tiny spacer">接单人　{{item.staffName}}</view>
+      <view class="actions" wx:if="{{item.status === 'pending' || (item.status === 'working' && (me.role === 'admin' || item.staffId === me.id))}}">
+        <button wx:if="{{me.role === 'member' && item.status === 'pending'}}" class="outline small" disabled="{{busy}}" data-type="cancel" data-id="{{item.id}}" bindtap="advance">取消预约</button>
+
+      </view>
+    </view><template wx:if="{{!rows.length}}" is="empty" data="{{message:'当前没有此状态的工单'}}"/>
+  </block></view>

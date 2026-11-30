@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="振远汽车会员系统核心门店管理工作台">
+    <title>振远汽车 · 门店工作台</title>
+    <link rel="stylesheet" href="./core.css">
+    <script src="./app.js" defer></script>
+    <script src="./security-ui.js" defer></script>
+    <script src="./core-ui.js" defer></script>
+</head>
+<body>
+    <!-- 登录页只收集凭据，认证令牌保存在当前标签页的 sessionStorage。 -->
+    <main id="login">
+        <form id="credentials">
+            <h1>门店工作台</h1>
+
+            <label>
+                登录账号
+                <input name="login"
+                       autocomplete="username"
+                       maxlength="64"
+                       required>
+            </label>
+
+            <label>
+                密码
+                <input name="password"
+                       type="password"
+                       autocomplete="current-password"
+                       maxlength="128"
+                       required>
+            </label>
+
+            <button id="loginButton" type="submit">登录工作台</button>
+            <p id="loginStatus" role="alert"></p>
+        </form>
+    </main>
+
+    <!-- 兼容版核心工作台；完整业务模块入口位于 modules/index.html。 -->
+    <main id="app" hidden>
+        <h1>门店工作台</h1>
+        <p id="identity"></p>
+        <p><a href="./modules/index.html">进入完整门店工作台（门店、卡券、钱包、商品订单等）</a></p>
+
+        <section id="memberCreateSection" hidden>
+            <h3>新增会员</h3>
+
+            <form id="memberCreateForm">
+                <fieldset id="memberCreateFields">
+                    <legend>会员基本信息</legend>
+
+                    <label for="memberName">姓名</label>
+                    <input id="memberName"
+                        name="name"
+                        maxlength="24"
+                        autocomplete="off"
+                        required>
+
+                    <label for="memberMobile">手机号</label>
+                    <input id="memberMobile"
+                        name="mobile"
+                        type="tel"
+                        inputmode="numeric"
+                        maxlength="11"
+                        pattern="1[0-9]{10}"
+                        title="请输入以1开头的11位手机号"
+                        autocomplete="off"
+                        required>
+
+                    <button type="submit">保存会员</button>
+                </fieldset>
+            </form>
+
+            <p id="memberCreateStatus"
+            role="status"
+            aria-live="polite"></p>
+        </section>
+
+        <p id="memberEditNotice" role="status" aria-live="polite"></p>
+
+        <section id="memberEditSection" hidden>
+            <h3>编辑会员</h3>
+
+            <p>
+                会员编号：
+                <span id="memberEditId"></span>
+            </p>
+
+            <form id="memberEditForm">
+                <fieldset id="memberEditFields">
+                    <legend>修改会员资料</legend>
+
+                    <label for="memberEditName">姓名</label>
+                    <input id="memberEditName"
+                        maxlength="24"
+                        required>
+
+                    <label for="memberEditMobile">手机号</label>
+                    <input id="memberEditMobile"
+                        type="tel"
+                        inputmode="numeric"
+                        maxlength="11"
+                        pattern="1[0-9]{10}"
+                        title="请输入以1开头的11位手机号"
+                        required>
+
+                    <label for="memberEditEnabled">状态</label>
+                    <select id="memberEditEnabled">
+                        <option value="1">启用</option>
+                        <option value="0">停用</option>
+                    </select>
+
+                    <button type="submit">保存修改</button>
+                    <button id="memberEditCancel" type="button">
+                        取消编辑
+                    </button>
+                </fieldset>
+            </form>
+
+            <p id="memberEditStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <section aria-labelledby="membersTitle">
+            <h2 id="membersTitle">会员档案</h2>
+
+            <form id="memberSearchForm">
+                <label for="memberKeyword">姓名或手机号</label>
+                <input id="memberKeyword"
+                    name="q"
+                    type="search"
+                    maxlength="24"
+                    placeholder="输入姓名或手机号">
+
+                <button id="memberSearchButton" type="submit">
+                    查询
+                </button>
+            </form>
+
+            <p id="memberStatus" role="status" aria-live="polite"></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">会员编号</th>
+                        <th scope="col">姓名</th>
+                        <th scope="col">手机号</th>
+                        <th scope="col">状态</th>
+                        <th scope="col">操作</th>
+                    </tr>
+                </thead>
+                <tbody id="memberRows"></tbody>
+            </table>
+
+            <p id="memberPageInfo"></p>
+
+            <button id="memberPrevButton" type="button" disabled>
+                上一页
+            </button>
+
+            <button id="memberNextButton" type="button" disabled>
+                下一页
+            </button>
+        </section>
+
+        <hr>
+
+        <section id="vehicleSection" aria-labelledby="vehiclesTitle">
+            <h2 id="vehiclesTitle">车辆档案</h2>
+            <form id="vehicleCreateForm">
+                <fieldset>
+                    <legend>绑定车辆</legend>
+                    <label>会员
+                        <select id="vehicleMember" required></select>
+                    </label>
+                    <label>车牌号
+                        <input id="vehiclePlate" maxlength="8" required>
+                    </label>
+                    <label>车型
+                        <input id="vehicleModel" maxlength="32" required>
+                    </label>
+                    <button type="submit">绑定车辆</button>
+                </fieldset>
+            </form>
+            <p id="vehicleStatus" role="status"></p>
+            <table>
+                <thead><tr>
+                    <th>车牌</th><th>车型</th><th>会员</th><th>手机号</th>
+                </tr></thead>
+                <tbody id="vehicleRows"></tbody>
+            </table>
+        </section>
+
+        <section id="serviceSection" aria-labelledby="servicesTitle">
+            <h2 id="servicesTitle">服务项目</h2>
+            <form id="serviceForm">
+                <fieldset id="serviceFields">
+                    <legend id="serviceFormTitle">新增服务</legend>
+                    <input id="serviceId" type="hidden">
+                    <label>服务名称
+                        <input id="serviceName" maxlength="24" required>
+                    </label>
+                    <label>分类
+                        <input id="serviceCategory" maxlength="12" required>
+                    </label>
+                    <label>时长（分钟）
+                        <input id="serviceMinutes" type="number" min="1" max="600" required>
+                    </label>
+                    <label>价格（分）
+                        <input id="servicePrice" type="number" min="0" max="9999999" required>
+                    </label>
+                    <label>状态
+                        <select id="serviceActive">
+                            <option value="1">上架</option>
+                            <option value="0">下架</option>
+                        </select>
+                    </label>
+                    <button type="submit">保存服务</button>
+                    <button id="serviceCancelEdit" type="button" hidden>取消编辑</button>
+                </fieldset>
+            </form>
+            <p id="serviceStatus" role="status"></p>
+            <table>
+                <thead><tr>
+                    <th>名称</th><th>分类</th><th>时长</th><th>价格</th>
+                    <th>状态</th><th>操作</th>
+                </tr></thead>
+                <tbody id="serviceRows"></tbody>
+            </table>
+        </section>
+
+        <section id="cardSection" aria-labelledby="cardsTitle">
+            <h2 id="cardsTitle">服务次卡</h2>
+            <form id="cardIssueForm">
+                <fieldset>
+                    <legend>发放次卡</legend>
+                    <label>会员
+                        <select id="cardMember" required></select>
+                    </label>
+                    <label>服务
+                        <select id="cardService" required></select>
+                    </label>
+                    <label>总次数
+                        <input id="cardTotal" type="number" min="1" max="100" value="10" required>
+                    </label>
+                    <button type="submit">发放次卡</button>
+                </fieldset>
+            </form>
+            <p id="cardStatus" role="status"></p>
+            <table>
+                <thead><tr>
+                    <th>卡号</th><th>会员</th><th>服务</th>
+                    <th>总次数</th><th>已用</th><th>剩余</th><th>占用</th><th>可用</th>
+                </tr></thead>
+                <tbody id="cardRows"></tbody>
+            </table>
+        </section>
+
+        <section id="orderSection" aria-labelledby="ordersTitle">
+            <h2 id="ordersTitle">预约与服务工单</h2>
+            <form id="orderCreateForm">
+                <fieldset>
+                    <legend>预约／开单</legend>
+                    <label>会员
+                        <select id="orderMember" required></select>
+                    </label>
+                    <label>车辆
+                        <select id="orderVehicle" required></select>
+                    </label>
+                    <label>服务
+                        <select id="orderService" required></select>
+                    </label>
+                    <label>次卡（选填）
+                        <select id="orderCard"><option value="">不使用次卡</option></select>
+                    </label>
+                    <label>到店日期
+                        <input id="orderDate" type="date" required>
+                    </label>
+                    <label>时段
+                        <select id="orderSlot" required>
+                            <option>09:00</option><option>10:00</option><option>11:00</option>
+                            <option>13:00</option><option>14:00</option><option>15:00</option>
+                            <option>16:00</option><option>17:00</option>
+                        </select>
+                    </label>
+                    <button type="submit">创建工单</button>
+                </fieldset>
+            </form>
+            <p id="orderStatus" role="status"></p>
+            <table>
+                <thead><tr>
+                    <th>日期时段</th><th>会员</th><th>车辆</th><th>服务</th>
+                    <th>次卡</th><th>状态</th><th>员工</th><th>操作</th>
+                </tr></thead>
+                <tbody id="orderRows"></tbody>
+            </table>
+        </section>
+
+        <button id="logoutButton" type="button">退出登录</button>
+        <p id="logoutStatus" role="alert"></p>
+    </main>
+</body>
+</html>

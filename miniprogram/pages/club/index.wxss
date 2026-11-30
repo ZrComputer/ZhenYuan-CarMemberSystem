@@ -1,0 +1,2 @@
+/* 动态表单的购物车数量框、可换行标签和长文本展示。 */
+.qty{width:110rpx;padding:12rpx;background:#f0f2ed}.tabs{flex-wrap:wrap}.panel .detail{overflow-wrap:anywhere}

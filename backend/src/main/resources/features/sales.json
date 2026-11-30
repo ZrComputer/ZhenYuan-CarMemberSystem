@@ -1,0 +1,413 @@
+{
+  "id": "sales",
+  "title": "微店、收银与售后",
+  "optional": false,
+  "views": [
+    {
+      "id": "categories",
+      "title": "商品分类",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT * FROM goods_categories WHERE active=1 ORDER BY name,id",
+      "columns": [
+        "id",
+        "name"
+      ]
+    },
+    {
+      "id": "products",
+      "title": "在售商品",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT g.id,g.name,c.name AS category,g.price_fen,g.stock FROM goods g JOIN goods_categories c ON c.id=g.category_id WHERE g.active=1 AND c.active=1 ORDER BY g.name,g.id",
+      "columns": [
+        "id",
+        "name",
+        "category",
+        "price_fen",
+        "stock"
+      ]
+    },
+    {
+      "id": "inventory",
+      "title": "全部商品",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM goods ORDER BY id",
+      "columns": [
+        "id",
+        "name",
+        "category_id",
+        "price_fen",
+        "stock",
+        "active"
+      ]
+    },
+    {
+      "id": "orders",
+      "title": "订单与挂单",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT s.id,a.name,s.state,s.total_fen,s.paid_fen,s.tender,s.store_id,s.created_at FROM sales s JOIN accounts a ON a.id=s.member_id ORDER BY s.created_at DESC,s.id",
+      "columns": [
+        "id",
+        "name",
+        "state",
+        "total_fen",
+        "paid_fen",
+        "tender",
+        "store_id",
+        "created_at"
+      ]
+    },
+    {
+      "id": "mine",
+      "title": "我的商品订单",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT s.id,a.name,s.state,s.total_fen,s.paid_fen,s.tender,s.store_id,s.created_at FROM sales s JOIN accounts a ON a.id=s.member_id WHERE s.member_id=:actor ORDER BY s.created_at DESC,s.id",
+      "columns": [
+        "id",
+        "name",
+        "state",
+        "total_fen",
+        "paid_fen",
+        "tender",
+        "store_id",
+        "created_at"
+      ]
+    },
+    {
+      "id": "lines",
+      "title": "商品明细与收货地址",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT l.sale_id,l.name,l.price_fen,l.quantity,s.shipping_address FROM sale_lines l JOIN sales s ON s.id=l.sale_id ORDER BY s.created_at DESC,l.sale_id,l.id",
+      "columns": [
+        "sale_id",
+        "name",
+        "price_fen",
+        "quantity",
+        "shipping_address"
+      ]
+    },
+    {
+      "id": "myLines",
+      "title": "我的订单明细",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT l.sale_id,l.name,l.price_fen,l.quantity,s.shipping_address FROM sale_lines l JOIN sales s ON s.id=l.sale_id WHERE s.member_id=:actor ORDER BY s.created_at DESC,l.sale_id,l.id",
+      "columns": [
+        "sale_id",
+        "name",
+        "price_fen",
+        "quantity",
+        "shipping_address"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "category",
+      "title": "维护商品分类",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "name",
+          "title": "分类名称",
+          "maxLength": 80
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "goods_categories"
+    },
+    {
+      "id": "goods",
+      "title": "维护商品／库存",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "id",
+          "title": "编辑记录编号（新建时留空）",
+          "maxLength": 40,
+          "optional": true
+        },
+        {
+          "key": "category_id",
+          "title": "分类",
+          "source": "sales.categories",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "name",
+          "title": "商品名",
+          "maxLength": 80
+        },
+        {
+          "key": "price_fen",
+          "title": "单价（分）",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "stock",
+          "title": "库存数量",
+          "type": "number",
+          "min": 0,
+          "max": 9999999
+        },
+        {
+          "key": "active",
+          "title": "启用 1 / 停用 0",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 1
+        }
+      ],
+      "entity": "goods"
+    },
+    {
+      "id": "order",
+      "title": "提交商品订单",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "storeId",
+          "title": "门店",
+          "source": "stores.available",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "items",
+          "title": "选购商品",
+          "type": "cart",
+          "source": "sales.products"
+        },
+        {
+          "key": "addressId",
+          "title": "收货地址（到店留空）",
+          "source": "contact.addresses",
+          "optional": true,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "hold",
+      "title": "代客开单／挂单",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "memberId",
+          "title": "会员",
+          "source": "members.people",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "storeId",
+          "title": "门店",
+          "source": "stores.available",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "items",
+          "title": "选购商品",
+          "type": "cart",
+          "source": "sales.products"
+        },
+        {
+          "key": "discountFen",
+          "title": "门店立减（分）",
+          "type": "number",
+          "min": 0,
+          "max": 9999999,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "title": "使用钱包结算",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "订单",
+          "source": "sales.mine",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "voucherId",
+          "title": "抵扣券（选填）",
+          "source": "coupons.mine",
+          "optional": true,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "checkout",
+      "title": "取单收银",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "订单",
+          "source": "sales.orders",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "tender",
+          "title": "收款方式",
+          "options": [
+            {
+              "value": "cash",
+              "label": "已收现金"
+            },
+            {
+              "value": "wallet",
+              "label": "会员余额"
+            }
+          ]
+        },
+        {
+          "key": "voucherId",
+          "title": "抵扣券编号（选填）",
+          "maxLength": 40,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "title": "取消挂单",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "订单编号",
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "title": "申请整单售后",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "订单编号",
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "处理整单退款",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "订单",
+          "source": "sales.orders",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "decision",
+          "title": "处理方式",
+          "options": [
+            {
+              "value": "approve",
+              "label": "同意并确认线下款项已退回"
+            },
+            {
+              "value": "reject",
+              "label": "驳回"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inStore",
+      "title": "门店买单",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "storeId",
+          "title": "门店",
+          "source": "stores.available"
+        },
+        {
+          "key": "amountFen",
+          "title": "金额（分）",
+          "type": "number",
+          "min": 1,
+          "max": 9999999
+        }
+      ]
+    }
+  ]
+}

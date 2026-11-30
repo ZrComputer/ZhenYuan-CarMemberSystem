@@ -1,0 +1,208 @@
+{
+  "id": "fulfilment",
+  "title": "发货、评价与开票",
+  "optional": false,
+  "views": [
+    {
+      "id": "shipments",
+      "title": "发货记录",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "sql": "SELECT * FROM shipments ORDER BY created_at DESC,sale_id",
+      "columns": [
+        "sale_id",
+        "carrier",
+        "tracking",
+        "state",
+        "created_at"
+      ]
+    },
+    {
+      "id": "mine",
+      "title": "我的物流",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT p.* FROM shipments p JOIN sales s ON s.id=p.sale_id WHERE s.member_id=:actor ORDER BY p.created_at DESC,p.sale_id",
+      "columns": [
+        "sale_id",
+        "carrier",
+        "tracking",
+        "state",
+        "created_at"
+      ]
+    },
+    {
+      "id": "invoices",
+      "title": "开票申请",
+      "roles": [
+        "admin"
+      ],
+      "sql": "SELECT * FROM invoices ORDER BY sale_id",
+      "columns": [
+        "sale_id",
+        "title",
+        "tax_id",
+        "state",
+        "invoice_no"
+      ]
+    },
+    {
+      "id": "myInvoices",
+      "title": "我的发票",
+      "roles": [
+        "member"
+      ],
+      "sql": "SELECT * FROM invoices WHERE member_id=:actor ORDER BY sale_id",
+      "columns": [
+        "sale_id",
+        "title",
+        "state",
+        "invoice_no"
+      ]
+    },
+    {
+      "id": "reviews",
+      "title": "商品评价",
+      "roles": [
+        "admin",
+        "staff",
+        "member"
+      ],
+      "sql": "SELECT g.name,r.stars,r.body_text FROM reviews r JOIN goods g ON g.id=r.goods_id WHERE r.active=1 ORDER BY r.id",
+      "columns": [
+        "name",
+        "stars",
+        "body_text"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "ship",
+      "title": "登记发货",
+      "roles": [
+        "admin",
+        "staff"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "订单",
+          "source": "sales.orders",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "carrier",
+          "title": "快递公司",
+          "maxLength": 80
+        },
+        {
+          "key": "tracking",
+          "title": "运单号",
+          "maxLength": 80
+        }
+      ]
+    },
+    {
+      "id": "receive",
+      "title": "确认收货",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "我的订单",
+          "source": "sales.mine",
+          "optional": false,
+          "maxLength": 40
+        }
+      ]
+    },
+    {
+      "id": "invoice",
+      "title": "申请发票",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "我的订单",
+          "source": "sales.mine",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "title",
+          "title": "抬头",
+          "maxLength": 100
+        },
+        {
+          "key": "taxId",
+          "title": "税号或个人",
+          "maxLength": 80
+        }
+      ]
+    },
+    {
+      "id": "invoiceDone",
+      "title": "登记已开具发票",
+      "roles": [
+        "admin"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "订单",
+          "source": "sales.orders",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "invoiceNo",
+          "title": "实际发票号码",
+          "maxLength": 80
+        }
+      ]
+    },
+    {
+      "id": "comment",
+      "title": "评价已购商品",
+      "roles": [
+        "member"
+      ],
+      "fields": [
+        {
+          "key": "saleId",
+          "title": "我的订单",
+          "source": "sales.mine",
+          "optional": false,
+          "maxLength": 40
+        },
+        {
+          "key": "goodsId",
+          "title": "商品编号",
+          "maxLength": 40
+        },
+        {
+          "key": "stars",
+          "title": "评分",
+          "type": "number",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "text",
+          "title": "评价内容",
+          "maxLength": 500,
+          "type": "textarea"
+        }
+      ]
+    }
+  ]
+}
