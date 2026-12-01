@@ -17,7 +17,19 @@ function future(date, slot) {
     && date >= day() && date <= day(30) && Date.parse(date + 'T' + slot + ':00+08:00') > Date.now()
 }
 function active(order) { return ['pending', 'working'].includes(order.status) }
-function money(fen) { return String(Number((fen / 100).toFixed(2))) }
+function money(fen) {
+  const value=Number(fen)
+  if(!Number.isSafeInteger(value))throw Error('金额数据无效')
+  return (value/100).toFixed(2)
+}
+function yuanToFen(raw,minFen,maxFen) {
+  const text=String(raw??'').trim(),match=/^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(text)
+  if(!match)throw Error('请输入有效的元金额，最多两位小数')
+  const sign=match[1]? -1:1
+  const fen=sign*(Number(match[2])*100+Number((match[3]||'').padEnd(2,'0')))
+  if(!Number.isSafeInteger(fen)||fen<minFen||fen>maxFen)throw Error('金额超出允许范围')
+  return fen
+}
 function available(card, orders) {
   // 活跃工单已经预留次数，虽然尚未核销，也不能再次用于新预约。
   return card.total - card.used - orders.filter(o => o.cardId === card.id && active(o)).length
@@ -25,4 +37,4 @@ function available(card, orders) {
 /** 生成客户端幂等请求编号；安全性和最终唯一约束由后端负责。 */
 function id() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12) }
 
-module.exports = { roles, statuses, slots, categories, platePattern, day, future, active, money, available, id }
+module.exports = { roles, statuses, slots, categories, platePattern, day, future, active, money, yuanToFen, available, id }

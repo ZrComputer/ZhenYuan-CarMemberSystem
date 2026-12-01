@@ -15,6 +15,7 @@ deploy/certs/*
 !deploy/certs/.gitkeep
 *.pem
 *.key
+backend/config/application-local.properties
 
 # WeChat developer-tool local configuration
 project.private.config.json

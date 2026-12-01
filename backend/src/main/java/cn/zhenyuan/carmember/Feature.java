@@ -25,6 +25,29 @@ class Inputs {
         JsonNode v=n.path(k);
         require(v.isIntegralNumber() && v.canConvertToInt() && v.asInt()>=low && v.asInt()<=high,"数值超出范围 "+k); return v.asInt();
     }
+    /** 将最多两位小数的元金额精确换算成整数分。 */
+    static int yuanFen(JsonNode n,String k,int low,int high) {
+        String text=n.path(k).isTextual()?n.path(k).asString().strip():"";
+        try {
+            java.math.BigDecimal yuan=new java.math.BigDecimal(text);
+            require(yuan.scale()<=2,"金额最多保留两位小数 "+k);
+            int fen=yuan.movePointRight(2).intValueExact();
+            require(fen>=low && fen<=high,"金额超出范围 "+k); return fen;
+        } catch(NumberFormatException|ArithmeticException e) {
+            throw new ApiProblem(400,"金额格式无效 "+k);
+        }
+    }
+    /** 读取文本形式的整数，供同一输入框中的计次数量使用。 */
+    static int wholeText(JsonNode n,String k,int low,int high) {
+        String text=n.path(k).isTextual()?n.path(k).asString().strip():"";
+        require(text.matches("-?\\d+"),"请输入整数 "+k);
+        try {
+            long value=Long.parseLong(text);
+            require(value>=low && value<=high,"数值超出范围 "+k); return (int)value;
+        } catch(NumberFormatException e) {
+            throw new ApiProblem(400,"数值超出范围 "+k);
+        }
+    }
     /** 读取并校验枚举选项。 */
     static String choice(JsonNode n,String k,String... values) {
         String v=str(n,k,50); require(Arrays.asList(values).contains(v),"选项无效 "+k); return v;

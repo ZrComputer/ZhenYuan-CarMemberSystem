@@ -191,8 +191,9 @@
         },
         {
           "key": "priceFen",
-          "title": "价格（分）",
+          "title": "价格（元）",
           "type": "number",
+          "money": true,
           "min": 0,
           "max": 9999999
         },

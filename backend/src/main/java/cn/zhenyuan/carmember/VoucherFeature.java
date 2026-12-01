@@ -65,9 +65,10 @@ class VoucherFeature implements Feature {
                 log(id,actor.id(),target,"transfer",0);ContactFeature.notify(db,target,"收到转赠卡券","请到我的卡券查看");
             }
             case "redeem" -> {
-                String code=str(n,"code",64);var ticket=row(db,"SELECT * FROM show_codes WHERE secret_hash=? AND expires_at>?",Accounts.hash(code),now());
+                String code=str(n,"code",64);var ticket=row(db,"SELECT s.*,v.kind FROM show_codes s JOIN vouchers v ON v.id=s.voucher_id WHERE s.secret_hash=? AND s.expires_at>?",Accounts.hash(code),now());
                 require(ticket.get("voucher_id")!=null,"请出示卡券核销码");
-                String id=ticket.get("voucher_id").toString();int qty=num(n,"amount",1,9999999);
+                String id=ticket.get("voucher_id").toString(),kind=ticket.get("kind").toString();
+                int qty=kind.equals("punch")?wholeText(n,"amount",1,9999999):yuanFen(n,"amount",1,9999999);
                 changed(db.update("UPDATE vouchers SET remaining=remaining-? WHERE id=? AND member_id=? AND state='active' AND remaining>=? AND expires_at>?",qty,id,ticket.get("owner_id"),qty,now()));
                 db.update("DELETE FROM show_codes WHERE voucher_id=?",id);log(id,actor.id(),null,"redeem",qty);
             }

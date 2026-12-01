@@ -176,8 +176,9 @@
         },
         {
           "key": "price_fen",
-          "title": "单价（分）",
+          "title": "单价（元）",
           "type": "number",
+          "money": true,
           "min": 0,
           "max": 9999999
         },
@@ -258,8 +259,9 @@
         },
         {
           "key": "discountFen",
-          "title": "门店立减（分）",
+          "title": "门店立减（元）",
           "type": "number",
+          "money": true,
           "min": 0,
           "max": 9999999,
           "default": 0
@@ -402,8 +404,9 @@
         },
         {
           "key": "amountFen",
-          "title": "金额（分）",
+          "title": "金额（元）",
           "type": "number",
+          "money": true,
           "min": 1,
           "max": 9999999
         }

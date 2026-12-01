@@ -162,8 +162,9 @@
         },
         {
           "key": "price_fen",
-          "title": "售价（分）",
+          "title": "售价（元）",
           "type": "number",
+          "money": true,
           "min": 0,
           "max": 9999999
         },
@@ -198,7 +199,7 @@
           "options": [
             {
               "value": "balance",
-              "label": "余额（分）"
+              "label": "余额（元）"
             },
             {
               "value": "points",
@@ -208,8 +209,12 @@
         },
         {
           "key": "delta",
-          "title": "变动数量（扣减填负数）",
+          "title": "变动金额（元）／积分数量",
           "type": "number",
+          "moneyWhen": {
+            "field": "asset",
+            "values": ["balance"]
+          },
           "min": -9999999,
           "max": 9999999
         },
@@ -276,15 +281,17 @@
         },
         {
           "key": "amount_fen",
-          "title": "充值本金（分）",
+          "title": "充值本金（元）",
           "type": "number",
+          "money": true,
           "min": 1,
           "max": 9999999
         },
         {
           "key": "bonus_fen",
-          "title": "赠额（分）",
+          "title": "赠送金额（元）",
           "type": "number",
+          "money": true,
           "min": 0,
           "max": 9999999
         },

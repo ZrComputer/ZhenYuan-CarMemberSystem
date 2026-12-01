@@ -9,6 +9,21 @@ const referenceControls = new Map();
 let coreEpoch = 0;
 let coreSessionReady = false;
 
+function fenToYuan(fen) {
+    const value = Number(fen);
+    if (!Number.isSafeInteger(value)) throw new Error('金额数据无效');
+    return (value / 100).toFixed(2);
+}
+
+function yuanToFen(raw, minFen, maxFen) {
+    const match = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(String(raw ?? '').trim());
+    if (!match) throw new Error('请输入有效的元金额，最多两位小数');
+    const sign = match[1] ? -1 : 1;
+    const fen = sign * (Number(match[2]) * 100 + Number((match[3] || '').padEnd(2, '0')));
+    if (!Number.isSafeInteger(fen) || fen < minFen || fen > maxFen) throw new Error('金额超出允许范围');
+    return fen;
+}
+
 function createControl(tag, text) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -265,8 +280,14 @@ $('vehicleCreateForm').addEventListener('submit', event => {
 $('serviceForm').addEventListener('submit', event => {
     event.preventDefault();
     const form = event.currentTarget, id = $('serviceId').value;
-    const body = {name: $('serviceName').value.trim(), category: $('serviceCategory').value.trim(),
-        minutes: Number($('serviceMinutes').value), priceFen: Number($('servicePrice').value), active: Number($('serviceActive').value)};
+    let body;
+    try {
+        body = {name: $('serviceName').value.trim(), category: $('serviceCategory').value.trim(),
+            minutes: Number($('serviceMinutes').value), priceFen: yuanToFen($('servicePrice').value, 0, 9999999), active: Number($('serviceActive').value)};
+    } catch (error) {
+        $('serviceStatus').textContent = error.message;
+        return;
+    }
     return saveCore(form, 'serviceStatus', () => api('/manage/services' + (id ? '/' + encodeURIComponent(id) : ''), id ? 'PUT' : 'POST', body),
         '服务项目已保存', () => { clearServiceEditor(); loadReference('cardService'); loadReference('orderService'); });
 });

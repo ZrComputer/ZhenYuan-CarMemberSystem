@@ -90,7 +90,7 @@
         "admin",
         "staff"
       ],
-      "sql": "SELECT * FROM voucher_log ORDER BY created_at DESC,id",
+      "sql": "SELECT l.*,v.kind FROM voucher_log l LEFT JOIN vouchers v ON v.id=l.voucher_id ORDER BY l.created_at DESC,l.id",
       "columns": [
         "id",
         "voucher_id",
@@ -178,7 +178,7 @@
           "options": [
             {
               "value": "discount",
-              "label": "优惠券（分）"
+              "label": "优惠券（元）"
             },
             {
               "value": "punch",
@@ -186,14 +186,18 @@
             },
             {
               "value": "stored",
-              "label": "储值券（分）"
+              "label": "储值券（元）"
             }
           ]
         },
         {
           "key": "amount",
-          "title": "面额／次数",
+          "title": "面额（元）／次数",
           "type": "number",
+          "moneyWhen": {
+            "field": "kind",
+            "values": ["discount", "stored"]
+          },
           "min": 1,
           "max": 9999999
         },
@@ -206,8 +210,9 @@
         },
         {
           "key": "price_fen",
-          "title": "余额购买价（分）",
+          "title": "余额购买价（元）",
           "type": "number",
+          "money": true,
           "min": 0,
           "max": 9999999
         },
@@ -358,8 +363,8 @@
         },
         {
           "key": "amount",
-          "title": "核销分值或次数",
-          "type": "number",
+          "title": "核销金额（元）或次数",
+          "type": "moneyOrCount",
           "min": 1,
           "max": 9999999
         }

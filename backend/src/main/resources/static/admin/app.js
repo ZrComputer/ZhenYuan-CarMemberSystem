@@ -727,7 +727,7 @@ function editService(service) {
     $('serviceName').value = service.name;
     $('serviceCategory').value = service.category;
     $('serviceMinutes').value = service.minutes;
-    $('servicePrice').value = service.priceFen;
+    $('servicePrice').value = fenToYuan(service.priceFen);
     $('serviceActive').value = String(service.active);
     $('serviceFormTitle').textContent = '编辑服务';
     $('serviceCancelEdit').hidden = false;

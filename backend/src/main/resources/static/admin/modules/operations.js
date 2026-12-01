@@ -1,7 +1,7 @@
 'use strict';
 // 通用模块渲染器之外的生产运维、账号、退款和实体卡特殊操作。
 let operatorProfile, runtimeConfig;
-Object.assign(labels,{priceFen:'价格',price_fen:'价格',paid_fen:'实收金额',total_fen:'订单金额',amount_fen:'金额',bonus_fen:'赠送金额',quoted_fen:'服务计价',fee:'推荐提成',version:'资料版本',must_change_password:'待修改初始密码',target_id:'操作对象',detail:'操作说明'});
+Object.assign(labels,{priceFen:'价格（元）',price_fen:'价格（元）',balance_fen:'余额（元）',paid_fen:'实收金额（元）',total_fen:'订单金额（元）',amount_fen:'金额（元）',bonus_fen:'赠送金额（元）',quoted_fen:'服务计价（元）',fee:'推荐提成（元）',version:'资料版本',must_change_password:'待修改初始密码',target_id:'操作对象',detail:'操作说明'});
 async function productionBoot(result) {
     operatorProfile=await api('manage/me');$('overviewButton').hidden=operatorProfile.role!=='admin';
     if(operatorProfile.mustChangePassword){workPasswordDialog(true);return false;}
