@@ -1,6 +1,6 @@
 {
   "id": "sales",
-  "title": "微店、收银与售后",
+  "title": "交易中心",
   "optional": false,
   "views": [
     {
@@ -36,7 +36,7 @@
     },
     {
       "id": "inventory",
-      "title": "全部商品",
+      "title": "商品库存",
       "roles": [
         "admin"
       ],
@@ -52,7 +52,7 @@
     },
     {
       "id": "orders",
-      "title": "订单与挂单",
+      "title": "订单管理",
       "roles": [
         "admin",
         "staff"
@@ -89,7 +89,7 @@
     },
     {
       "id": "lines",
-      "title": "商品明细与收货地址",
+      "title": "订单明细",
       "roles": [
         "admin",
         "staff"
@@ -122,14 +122,14 @@
   "actions": [
     {
       "id": "category",
-      "title": "维护商品分类",
+      "title": "商品分类配置",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建留空）",
           "maxLength": 40,
           "optional": true
         },
@@ -140,7 +140,7 @@
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,
@@ -151,7 +151,7 @@
     },
     {
       "id": "goods",
-      "title": "维护商品／库存",
+      "title": "商品与库存",
       "roles": [
         "admin"
       ],
@@ -171,7 +171,7 @@
         },
         {
           "key": "name",
-          "title": "商品名",
+          "title": "商品名称",
           "maxLength": 80
         },
         {
@@ -202,7 +202,7 @@
     },
     {
       "id": "order",
-      "title": "提交商品订单",
+      "title": "新建商品订单",
       "roles": [
         "member"
       ],
@@ -231,7 +231,7 @@
     },
     {
       "id": "hold",
-      "title": "代客开单／挂单",
+      "title": "代客开单",
       "roles": [
         "admin",
         "staff"
@@ -270,7 +270,7 @@
     },
     {
       "id": "pay",
-      "title": "使用钱包结算",
+      "title": "钱包支付",
       "roles": [
         "member"
       ],
@@ -293,7 +293,7 @@
     },
     {
       "id": "checkout",
-      "title": "取单收银",
+      "title": "订单收银",
       "roles": [
         "admin",
         "staff"
@@ -330,7 +330,7 @@
     },
     {
       "id": "cancel",
-      "title": "取消挂单",
+      "title": "取消订单",
       "roles": [
         "admin",
         "staff",
@@ -346,7 +346,7 @@
     },
     {
       "id": "refund",
-      "title": "申请整单售后",
+      "title": "申请退款",
       "roles": [
         "admin",
         "staff",
@@ -362,7 +362,7 @@
     },
     {
       "id": "review",
-      "title": "处理整单退款",
+      "title": "审核退款",
       "roles": [
         "admin"
       ],
@@ -392,7 +392,7 @@
     },
     {
       "id": "inStore",
-      "title": "门店买单",
+      "title": "到店付款",
       "roles": [
         "member"
       ],

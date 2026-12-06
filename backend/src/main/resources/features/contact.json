@@ -1,11 +1,11 @@
 {
   "id": "contact",
-  "title": "消息与保养",
+  "title": "会员服务",
   "optional": false,
   "views": [
     {
       "id": "inbox",
-      "title": "我的消息",
+      "title": "站内消息",
       "roles": [
         "member"
       ],
@@ -20,7 +20,7 @@
     },
     {
       "id": "addresses",
-      "title": "我的收货地址",
+      "title": "收货地址",
       "roles": [
         "member"
       ],
@@ -34,7 +34,7 @@
     },
     {
       "id": "reminders",
-      "title": "保养提醒",
+      "title": "维保提醒",
       "roles": [
         "admin",
         "staff"
@@ -50,7 +50,7 @@
     },
     {
       "id": "templates",
-      "title": "渠道模板",
+      "title": "消息模板",
       "roles": [
         "admin"
       ],
@@ -67,7 +67,7 @@
   "actions": [
     {
       "id": "address",
-      "title": "添加收货地址",
+      "title": "新增收货地址",
       "roles": [
         "member"
       ],
@@ -98,7 +98,7 @@
       "fields": [
         {
           "key": "id",
-          "title": "地址",
+          "title": "收货地址",
           "source": "contact.addresses",
           "optional": false,
           "maxLength": 40
@@ -150,7 +150,7 @@
     },
     {
       "id": "remind",
-      "title": "安排保养提醒",
+      "title": "设置维保提醒",
       "roles": [
         "admin",
         "staff"
@@ -177,14 +177,14 @@
     },
     {
       "id": "template",
-      "title": "配置外部消息模板",
+      "title": "配置消息模板",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建时留空）",
           "maxLength": 40,
           "optional": true
         },
@@ -209,12 +209,12 @@
         },
         {
           "key": "template_key",
-          "title": "供应商模板编号",
+          "title": "模板编号",
           "maxLength": 100
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,

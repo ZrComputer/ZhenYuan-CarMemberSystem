@@ -1,6 +1,6 @@
 {
   "id": "workshop",
-  "title": "车间与次卡",
+  "title": "服务运营",
   "optional": false,
   "views": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "id": "services",
-      "title": "服务定价",
+      "title": "服务项目",
       "roles": [
         "admin",
         "staff"
@@ -55,7 +55,7 @@
     },
     {
       "id": "orders",
-      "title": "服务工单",
+      "title": "工单管理",
       "roles": [
         "admin",
         "staff"
@@ -74,7 +74,7 @@
     },
     {
       "id": "cards",
-      "title": "已发次卡",
+      "title": "次卡台账",
       "roles": [
         "admin"
       ],
@@ -89,7 +89,7 @@
     },
     {
       "id": "details",
-      "title": "附加服务明细",
+      "title": "附加项目明细",
       "roles": [
         "admin",
         "staff"
@@ -105,7 +105,7 @@
     },
     {
       "id": "myDetails",
-      "title": "我的附加服务",
+      "title": "我的附加项目",
       "roles": [
         "member"
       ],
@@ -119,7 +119,7 @@
     },
     {
       "id": "linked",
-      "title": "服务关联商品订单",
+      "title": "工单关联订单",
       "roles": [
         "admin",
         "staff"
@@ -146,7 +146,7 @@
     },
     {
       "id": "goodsLinks",
-      "title": "服务关联商品",
+      "title": "服务商品绑定",
       "roles": [
         "admin"
       ],
@@ -161,14 +161,14 @@
   "actions": [
     {
       "id": "service",
-      "title": "新建或修改服务",
+      "title": "新建/编辑服务项目",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "serviceId",
-          "title": "服务编号（新建留空）",
+          "title": "记录编号（新建留空）",
           "maxLength": 40,
           "optional": true
         },
@@ -199,7 +199,7 @@
         },
         {
           "key": "active",
-          "title": "在售",
+          "title": "上架状态",
           "type": "boolean",
           "default": true
         }
@@ -208,7 +208,7 @@
     },
     {
       "id": "issue",
-      "title": "发服务次卡",
+      "title": "发放次卡",
       "roles": [
         "admin"
       ],
@@ -257,7 +257,7 @@
     },
     {
       "id": "finish",
-      "title": "确认完工／核销",
+      "title": "完工并核销",
       "roles": [
         "admin",
         "staff"
@@ -275,7 +275,7 @@
     },
     {
       "id": "mileage",
-      "title": "登记车辆里程",
+      "title": "登记里程",
       "roles": [
         "admin",
         "staff",
@@ -294,7 +294,7 @@
         },
         {
           "key": "mileage",
-          "title": "公里数",
+          "title": "行驶里程",
           "type": "number",
           "min": 0,
           "max": 9999999
@@ -303,7 +303,7 @@
     },
     {
       "id": "intake",
-      "title": "代客接车开单",
+      "title": "代客接车",
       "roles": [
         "admin",
         "staff"
@@ -332,7 +332,7 @@
         },
         {
           "key": "serviceId",
-          "title": "主项目",
+          "title": "服务项目",
           "source": "workshop.services",
           "optional": false,
           "maxLength": 40
@@ -382,25 +382,25 @@
         },
         {
           "key": "cardId",
-          "title": "本人对应服务次卡（选填）",
+          "title": "本人次卡（选填）",
           "maxLength": 40,
           "optional": true
         },
         {
           "key": "saleId",
-          "title": "关联商品订单（选填）",
+          "title": "关联订单（选填）",
           "maxLength": 40,
           "optional": true
         },
         {
           "key": "additional",
-          "title": "附加服务编号（逗号分隔）",
+          "title": "附加项目编号（逗号分隔）",
           "maxLength": 1500,
           "optional": true
         },
         {
           "key": "makeSale",
-          "title": "用项目关联的商品生成待结算单",
+          "title": "生成关联商品待结算单",
           "type": "boolean",
           "default": false
         }
@@ -408,7 +408,7 @@
     },
     {
       "id": "setVehicle",
-      "title": "更新车辆车型／状态",
+      "title": "编辑车辆信息",
       "roles": [
         "admin"
       ],
@@ -432,14 +432,14 @@
         },
         {
           "key": "mileage",
-          "title": "公里数",
+          "title": "行驶里程",
           "type": "number",
           "min": 0,
           "max": 9999999
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,
@@ -449,7 +449,7 @@
     },
     {
       "id": "newVehicle",
-      "title": "为会员绑定车辆",
+      "title": "绑定车辆",
       "roles": [
         "admin",
         "staff"
@@ -476,7 +476,7 @@
     },
     {
       "id": "deleteVehicle",
-      "title": "删除无工单车辆",
+      "title": "删除闲置车辆",
       "roles": [
         "admin"
       ],
@@ -492,7 +492,7 @@
     },
     {
       "id": "category",
-      "title": "维护服务分类",
+      "title": "服务分类配置",
       "roles": [
         "admin"
       ],
@@ -500,7 +500,7 @@
       "fields": [
         {
           "key": "id",
-          "title": "编号（新建留空）",
+          "title": "记录编号（新建留空）",
           "optional": true,
           "maxLength": 40
         },
@@ -521,7 +521,7 @@
     },
     {
       "id": "linkGoods",
-      "title": "设置服务对应的结算商品",
+      "title": "绑定服务商品",
       "entity": "service_goods",
       "roles": [
         "admin"
@@ -529,7 +529,7 @@
       "fields": [
         {
           "key": "id",
-          "title": "编辑编号（新建留空）",
+          "title": "记录编号（新建留空）",
           "optional": true
         },
         {

@@ -1,6 +1,6 @@
 {
   "id": "content",
-  "title": "首页内容",
+  "title": "内容中心",
   "optional": true,
   "views": [
     {
@@ -38,32 +38,32 @@
   "actions": [
     {
       "id": "save",
-      "title": "发布或编辑内容",
+      "title": "新建/编辑内容",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建时留空）",
           "maxLength": 40,
           "optional": true
         },
         {
           "key": "kind",
-          "title": "类型",
+          "title": "内容类型",
           "options": [
             {
               "value": "banner",
-              "label": "首页焦点"
+              "label": "焦点图"
             },
             {
               "value": "article",
-              "label": "文章"
+              "label": "图文文章"
             },
             {
               "value": "nav",
-              "label": "服务导航"
+              "label": "导航入口"
             }
           ]
         },
@@ -74,13 +74,13 @@
         },
         {
           "key": "body_text",
-          "title": "正文或图片 HTTPS 地址",
+          "title": "正文或图片地址（HTTPS）",
           "maxLength": 1800,
           "type": "textarea"
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,

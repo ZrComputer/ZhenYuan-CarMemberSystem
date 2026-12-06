@@ -72,8 +72,8 @@ const labels = {
   "quoted_fen": "自付工单报价（元）",
   "card_uses": "次卡核销",
   "action_name": "操作",
-  "fee": "推荐佣金（元）",
-  "percent_value": "提成比例",
+  "fee": "佣金金额",
+  "percent_value": "返佣比例（%）",
   "memberId": "会员",
   "service_id": "项目",
   "status_code": "处理状态"

@@ -1,11 +1,11 @@
 {
   "id": "stores",
-  "title": "门店",
+  "title": "门店管理",
   "optional": false,
   "views": [
     {
       "id": "available",
-      "title": "营业门店",
+      "title": "在营门店",
       "roles": [
         "admin",
         "staff",
@@ -36,14 +36,14 @@
   "actions": [
     {
       "id": "save",
-      "title": "维护门店",
+      "title": "新建/编辑门店",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建留空）",
           "maxLength": 40,
           "optional": true
         },
@@ -59,7 +59,7 @@
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,

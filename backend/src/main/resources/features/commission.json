@@ -1,11 +1,11 @@
 {
   "id": "commission",
-  "title": "分销提成",
+  "title": "佣金管理",
   "optional": true,
   "views": [
     {
       "id": "rules",
-      "title": "提成设置",
+      "title": "佣金规则",
       "roles": [
         "admin"
       ],
@@ -19,7 +19,7 @@
     },
     {
       "id": "earn",
-      "title": "提成明细",
+      "title": "佣金明细",
       "roles": [
         "admin"
       ],
@@ -33,7 +33,7 @@
     },
     {
       "id": "mine",
-      "title": "我的推荐提成",
+      "title": "佣金收益",
       "roles": [
         "member"
       ],
@@ -48,14 +48,14 @@
   "actions": [
     {
       "id": "rule",
-      "title": "维护推荐提成",
+      "title": "佣金规则",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建时留空）",
           "maxLength": 40,
           "optional": true
         },
@@ -66,14 +66,14 @@
         },
         {
           "key": "percent_value",
-          "title": "实付金额百分比",
+          "title": "反佣比例（%）",
           "type": "number",
           "min": 0,
           "max": 30
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,

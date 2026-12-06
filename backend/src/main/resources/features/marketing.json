@@ -1,6 +1,6 @@
 {
   "id": "marketing",
-  "title": "会员营销",
+  "title": "营销活动",
   "optional": true,
   "views": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "id": "live",
-      "title": "可参加的活动",
+      "title": "进行中的活动",
       "roles": [
         "member",
         "admin"
@@ -59,13 +59,13 @@
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建留空）",
           "maxLength": 40,
           "optional": true
         },
         {
           "key": "name",
-          "title": "活动名",
+          "title": "活动名称",
           "maxLength": 80
         },
         {
@@ -99,7 +99,7 @@
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,
@@ -110,7 +110,7 @@
     },
     {
       "id": "join",
-      "title": "领取入会礼／签到",
+      "title": "参与活动",
       "roles": [
         "member"
       ],
@@ -126,7 +126,7 @@
     },
     {
       "id": "refer",
-      "title": "登记邀请人",
+      "title": "填写邀请人",
       "roles": [
         "member"
       ],
@@ -147,7 +147,7 @@
     },
     {
       "id": "wake",
-      "title": "发送召回活动",
+      "title": "召回活动发起",
       "roles": [
         "admin"
       ],
@@ -161,7 +161,7 @@
         },
         {
           "key": "days",
-          "title": "最近多少天没有订单",
+          "title": "沉睡天数（无订单）",
           "type": "number",
           "min": 1,
           "max": 3650

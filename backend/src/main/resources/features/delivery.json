@@ -1,11 +1,11 @@
 {
   "id": "delivery",
-  "title": "短信与微信订阅",
+  "title": "通知中心",
   "optional": false,
   "views": [
     {
       "id": "templates",
-      "title": "可订阅模板",
+      "title": "订阅模板",
       "roles": [
         "admin",
         "staff",
@@ -39,14 +39,14 @@
   "actions": [
     {
       "id": "consent",
-      "title": "允许接收一次指定通知",
+      "title": "订阅通知",
       "roles": [
         "member"
       ],
       "fields": [
         {
           "key": "templateId",
-          "title": "通知模板",
+          "title": "订阅模板",
           "source": "delivery.templates",
           "optional": false,
           "maxLength": 40
@@ -55,7 +55,7 @@
     },
     {
       "id": "campaign",
-      "title": "按模板发送",
+      "title": "群发通知",
       "roles": [
         "admin"
       ],
@@ -75,7 +75,7 @@
         },
         {
           "key": "text",
-          "title": "通知正文",
+          "title": "通知内容",
           "maxLength": 600,
           "type": "textarea"
         }
@@ -83,14 +83,14 @@
     },
     {
       "id": "retry",
-      "title": "重新投递失败任务",
+      "title": "重试投递",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "投递记录",
+          "title": "投递任务",
           "source": "delivery.queue",
           "optional": false,
           "maxLength": 40

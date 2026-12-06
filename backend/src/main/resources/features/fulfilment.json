@@ -1,6 +1,6 @@
 {
   "id": "fulfilment",
-  "title": "发货、评价与开票",
+  "title": "订单服务",
   "optional": false,
   "views": [
     {
@@ -90,7 +90,7 @@
       "fields": [
         {
           "key": "saleId",
-          "title": "订单",
+          "title": "商品订单",
           "source": "sales.orders",
           "optional": false,
           "maxLength": 40
@@ -125,7 +125,7 @@
     },
     {
       "id": "invoice",
-      "title": "申请发票",
+      "title": "申请开票",
       "roles": [
         "member"
       ],
@@ -139,40 +139,40 @@
         },
         {
           "key": "title",
-          "title": "抬头",
+          "title": "发票抬头",
           "maxLength": 100
         },
         {
           "key": "taxId",
-          "title": "税号或个人",
+          "title": "税号（个人填姓名）",
           "maxLength": 80
         }
       ]
     },
     {
       "id": "invoiceDone",
-      "title": "登记已开具发票",
+      "title": "录入发票号码",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "saleId",
-          "title": "订单",
+          "title": "商品订单",
           "source": "sales.orders",
           "optional": false,
           "maxLength": 40
         },
         {
           "key": "invoiceNo",
-          "title": "实际发票号码",
+          "title": "发票号码",
           "maxLength": 80
         }
       ]
     },
     {
       "id": "comment",
-      "title": "评价已购商品",
+      "title": "商品评价",
       "roles": [
         "member"
       ],

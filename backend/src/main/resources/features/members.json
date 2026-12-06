@@ -1,11 +1,11 @@
 {
   "id": "members",
-  "title": "会员与员工",
+  "title": "会员管理",
   "optional": false,
   "views": [
     {
       "id": "people",
-      "title": "会员名册",
+      "title": "会员档案",
       "roles": [
         "admin",
         "staff"
@@ -21,7 +21,7 @@
     },
     {
       "id": "team",
-      "title": "工作账号",
+      "title": "员工账号",
       "roles": [
         "admin"
       ],
@@ -40,7 +40,7 @@
   "actions": [
     {
       "id": "import",
-      "title": "新增或批量导入会员",
+      "title": "导入/新增会员",
       "roles": [
         "admin"
       ],
@@ -55,7 +55,7 @@
     },
     {
       "id": "profile",
-      "title": "登记手机号或启停会员",
+      "title": "编辑会员资料",
       "roles": [
         "admin"
       ],
@@ -84,14 +84,14 @@
     },
     {
       "id": "employee",
-      "title": "创建工作账号",
+      "title": "新建员工账号",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "login",
-          "title": "登录名",
+          "title": "登录账号",
           "maxLength": 50
         },
         {

@@ -1,6 +1,6 @@
 {
   "id": "coupons",
-  "title": "卡券与核销",
+  "title": "卡券管理",
   "optional": false,
   "views": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "id": "catalog",
-      "title": "可用券种",
+      "title": "可用卡券",
       "roles": [
         "admin",
         "staff",
@@ -85,7 +85,7 @@
     },
     {
       "id": "records",
-      "title": "发放、转赠与核销明细",
+      "title": "卡券流水",
       "roles": [
         "admin",
         "staff"
@@ -120,14 +120,14 @@
   "actions": [
     {
       "id": "group",
-      "title": "维护卡券分组",
+      "title": "配置券分组",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建留空）",
           "maxLength": 40,
           "optional": true
         },
@@ -138,7 +138,7 @@
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,
@@ -149,14 +149,14 @@
     },
     {
       "id": "template",
-      "title": "维护券种",
+      "title": "配置券种",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建留空）",
           "maxLength": 40,
           "optional": true
         },
@@ -169,12 +169,12 @@
         },
         {
           "key": "name",
-          "title": "券名",
+          "title": "卡券名称",
           "maxLength": 80
         },
         {
           "key": "kind",
-          "title": "种类",
+          "title": "卡券类型",
           "options": [
             {
               "value": "discount",
@@ -192,7 +192,7 @@
         },
         {
           "key": "amount",
-          "title": "面额（元）／次数",
+          "title": "面额/次数",
           "type": "number",
           "moneyWhen": {
             "field": "kind",
@@ -203,7 +203,7 @@
         },
         {
           "key": "cost_points",
-          "title": "积分兑换价",
+          "title": "兑换所需积分",
           "type": "number",
           "min": 0,
           "max": 9999999
@@ -218,21 +218,21 @@
         },
         {
           "key": "valid_days",
-          "title": "有效天数",
+          "title": "有效期（天）",
           "type": "number",
           "min": 1,
           "max": 3650
         },
         {
           "key": "stock",
-          "title": "可发数量",
+          "title": "可发放数量",
           "type": "number",
           "min": 0,
           "max": 9999999
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,
@@ -243,7 +243,7 @@
     },
     {
       "id": "issue",
-      "title": "单发／批量发券",
+      "title": "发放卡券",
       "roles": [
         "admin"
       ],
@@ -257,7 +257,7 @@
         },
         {
           "key": "recipients",
-          "title": "会员编号（多个用逗号分开）",
+          "title": "会员编号（多个用逗号分隔）",
           "maxLength": 5000,
           "type": "textarea"
         }
@@ -265,7 +265,7 @@
     },
     {
       "id": "void",
-      "title": "撤销整批人工发券",
+      "title": "撤回发券批次",
       "roles": [
         "admin"
       ],
@@ -281,7 +281,7 @@
     },
     {
       "id": "claim",
-      "title": "免费领券",
+      "title": "领取卡券",
       "roles": [
         "member"
       ],
@@ -297,7 +297,7 @@
     },
     {
       "id": "buy",
-      "title": "用余额购买",
+      "title": "余额购买",
       "roles": [
         "member"
       ],
@@ -313,7 +313,7 @@
     },
     {
       "id": "exchange",
-      "title": "用积分兑换",
+      "title": "积分兑换",
       "roles": [
         "member"
       ],
@@ -350,7 +350,7 @@
     },
     {
       "id": "redeem",
-      "title": "核销出示码",
+      "title": "核销卡券",
       "roles": [
         "admin",
         "staff"
@@ -358,7 +358,7 @@
       "fields": [
         {
           "key": "code",
-          "title": "扫描或输入会员出示的卡券码",
+          "title": "卡券码",
           "maxLength": 64
         },
         {
@@ -372,7 +372,7 @@
     },
     {
       "id": "activate",
-      "title": "兑换实体卡",
+      "title": "激活实体卡",
       "roles": [
         "member"
       ],

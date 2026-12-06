@@ -1,6 +1,6 @@
 {
   "id": "wallet",
-  "title": "余额、积分与等级",
+  "title": "会员资产",
   "optional": false,
   "views": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "id": "balance",
-      "title": "我的资产",
+      "title": "我的账户",
       "roles": [
         "member"
       ],
@@ -50,7 +50,7 @@
     },
     {
       "id": "grades",
-      "title": "可购等级",
+      "title": "会员等级",
       "roles": [
         "admin",
         "staff",
@@ -83,7 +83,7 @@
     },
     {
       "id": "recharges",
-      "title": "微信充值单",
+      "title": "充值记录",
       "roles": [
         "admin"
       ],
@@ -99,7 +99,7 @@
     },
     {
       "id": "myRecharges",
-      "title": "我的微信充值单",
+      "title": "我的充值记录",
       "roles": [
         "member"
       ],
@@ -113,7 +113,7 @@
     },
     {
       "id": "plans",
-      "title": "充值档位",
+      "title": "充值套餐",
       "roles": [
         "admin",
         "member"
@@ -130,14 +130,14 @@
   "actions": [
     {
       "id": "grade",
-      "title": "维护会员等级",
+      "title": "等级配置",
       "roles": [
         "admin"
       ],
       "fields": [
         {
           "key": "id",
-          "title": "编辑记录编号（新建时留空）",
+          "title": "记录编号（新建留空）",
           "maxLength": 40,
           "optional": true
         },
@@ -148,14 +148,14 @@
         },
         {
           "key": "discount_percent",
-          "title": "实付百分比",
+          "title": "等级折扣（%）",
           "type": "number",
           "min": 1,
           "max": 100
         },
         {
           "key": "points_factor",
-          "title": "每消费整元所得积分",
+          "title": "积分倍率（分/元）",
           "type": "number",
           "min": 0,
           "max": 20
@@ -170,7 +170,7 @@
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,
@@ -181,7 +181,7 @@
     },
     {
       "id": "adjust",
-      "title": "充值或调整积分／余额",
+      "title": "调整会员资产",
       "roles": [
         "admin"
       ],
@@ -209,7 +209,7 @@
         },
         {
           "key": "delta",
-          "title": "变动金额（元）／积分数量",
+          "title": "变动值（元/积分）",
           "type": "number",
           "moneyWhen": {
             "field": "asset",
@@ -220,14 +220,14 @@
         },
         {
           "key": "reason",
-          "title": "收款凭据或原因",
+          "title": "调整原因/凭据",
           "maxLength": 120
         }
       ]
     },
     {
       "id": "upgrade",
-      "title": "使用余额购买等级",
+      "title": "购买会员等级",
       "roles": [
         "member"
       ],
@@ -243,14 +243,14 @@
     },
     {
       "id": "transfer",
-      "title": "转赠积分",
+      "title": "赠送积分",
       "roles": [
         "member"
       ],
       "fields": [
         {
           "key": "target",
-          "title": "对方会员编号",
+          "title": "接收方会员编号",
           "maxLength": 40
         },
         {
@@ -264,7 +264,7 @@
     },
     {
       "id": "plan",
-      "title": "设置充值档位",
+      "title": "充值套餐配置",
       "entity": "recharge_plans",
       "roles": [
         "admin"
@@ -272,7 +272,7 @@
       "fields": [
         {
           "key": "id",
-          "title": "编辑编号（新建留空）",
+          "title": "记录编号（新建留空）",
           "optional": true
         },
         {
@@ -297,7 +297,7 @@
         },
         {
           "key": "active",
-          "title": "启用 1 / 停用 0",
+          "title": "状态（1 启用 / 0 停用）",
           "type": "number",
           "min": 0,
           "max": 1,
